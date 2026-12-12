@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div class="noise"></div>
 <nav><a href="#top" class="brand"><img src="assets/logo.jpg" alt="Bentayga Empire logo">BENTAYGA<span>EMPIRE</span></a>
-<div class="links"><a href="#jos">JOS</a><a href="#gawd">Gawd</a><a href="#lineup">Lineup</a><a href="#jordan">Jordan</a><a href="#vision">Vision</a><a href="#about">About</a><a href="#empire">Early access</a><a href="#contact">Contact</a></div></nav>
+<div class="links"><a href="#jos">JOS</a><a href="#gawd">Gawd</a><a href="#lineup">Lineup</a><a href="#jordan">Jordan</a><a href="#vision">Vision</a><a href="#about">About</a><a href="#empire">Early access</a><a href="#contact">Socials</a></div></nav>
 <header id="top" class="hero">
 <div class="hero-art reveal"><img src="assets/logo.jpg" alt="Bentayga Empire crown and shield emblem"></div>
 <div class="hero-txt reveal">
@@ -42,7 +42,7 @@
 <div class="card reveal"><i>⇢</i><h4>Continuous motion</h4><p>Clips chain frame to frame, so characters move continuously with no jumps between shots.</p></div>
 <div class="card reveal"><i>♫</i><h4>Assembly and review</h4><p>It assembles the cut with music and dialogue mixed, then runs a review loop against a quality checklist before anything ships.</p></div>
 <div class="card reveal"><i>✂</i><h4>Clip mode</h4><p>Grabs, edits and watermarks short-form clips for your channels.</p></div>
-<div class="card soon reveal"><b class="pill p">WHERE IT'S HEADED</b><h4>Next on the horizon</h4><p>Full-length video editing, anime from your imagination, and a mood-to-song flow where you say what happened and it writes your song.</p></div></div>
+<div class="card soon reveal"><b class="pill p">WHERE IT'S HEADED</b><h4>Next on the horizon</h4><p>Full-length video editing, anime from your imagination, and mood-to-song: tell it what happened and Gawd writes your song, sings it in your voice and produces a music video starring your own artist character.</p></div></div>
 </section>
 <section id="lineup"><h3 class="sec reveal"><span>03</span> The open-source lineup</h3>
 <p class="sub reveal">Free forever. MIT licensed. Fork it, run it, build on it.</p>
@@ -81,10 +81,12 @@
 <li><b>Priority support.</b> Your questions go to the front of the line.</li>
 <li><b>First in.</b> Early access members get in before everyone else, with launch updates along the way.</li>
 </ul>
-<div class="early-cta"><a class="btn gold early-btn" href="mailto:lano@bentaygaempirellc.com?subject=JOS%20Empire%20early%20access">Claim my spot</a>
-<p class="early-note">Free to join. One email when it's ready.</p></div></div></section>
-<section id="contact" class="contact reveal"><h3 class="sec"><span>08</span> Pull up</h3>
-<a class="mail" href="mailto:lano@bentaygaempirellc.com">lano@bentaygaempirellc.com</a>
+<form class="early-cta signup" id="jos-signup" action="https://assets.mailerlite.com/jsonp/2864288/forms/206662172438168675/subscribe" method="post" novalidate>
+<div class="signup-row"><label class="sr-only" for="jos-email">Email address</label><input id="jos-email" name="fields[email]" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required><button class="btn gold early-btn" type="submit">Claim my spot</button></div>
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<p class="early-note" id="jos-signup-note">You're on the waitlist and you'll get JOS updates by email.</p>
+<p class="signup-msg" id="jos-signup-msg" role="status" aria-live="polite" hidden></p></form></div></section>
+<section id="contact" class="contact reveal"><h3 class="sec"><span>08</span> Follow along</h3>
 <div class="socials">
 <a href="https://x.com/JOSYSTEMS" target="_blank" rel="noopener">X (JOS)</a>
 <a href="https://www.youtube.com/@JOSYSTEMS-1" target="_blank" rel="noopener">YouTube (JOS)</a>
@@ -98,4 +100,16 @@
 </div></section>
 <footer>© 2026 Bentayga Empire LLC</footer>
 <script>const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));</script>
+<script>(function(){var f=document.getElementById('jos-signup');if(!f)return;var inp=document.getElementById('jos-email'),msg=document.getElementById('jos-signup-msg'),btn=f.querySelector('button'),label=btn.textContent;
+function show(t,ok){msg.textContent=t;msg.className='signup-msg '+(ok?'ok':'err');msg.hidden=false;}
+f.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){show('Please enter a valid email address.',false);inp.focus();return;}
+btn.disabled=true;btn.textContent='Joining...';
+fetch(f.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:new URLSearchParams({'fields[email]':v,'ml-submit':'1','anticsrf':'true'}).toString()})
+.then(function(r){return r.json().catch(function(){return null;}).then(function(d){return {ok:r.ok,d:d};});})
+.then(function(x){if(x.d&&x.d.success){f.classList.add('done');f.querySelector('.signup-row').hidden=true;show("You're in. Watch your inbox.",true);}
+else if(x.d&&x.d.errors){show('That email could not be added. Please check it and try again.',false);}
+else{show('Something went wrong. Please try again in a moment.',false);}})
+.catch(function(){show('Something went wrong. Please check your connection and try again.',false);})
+.then(function(){btn.disabled=false;btn.textContent=label;});});})();</script>
 </body></html>

@@ -110,3 +110,17 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 .early-btn:hover{box-shadow:0 0 50px rgba(0,255,106,.4)}
 .early-note{font-size:.85rem;opacity:.7}
 @media(max-width:480px){.early-card{padding:2rem 1.2rem}.early-btn{width:100%;font-size:1.05rem;padding:1.05rem 1rem}}
+
+/* Waitlist signup form */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.signup{width:100%}
+.signup-row{display:flex;gap:.8rem;justify-content:center;align-items:stretch;width:100%;max-width:40rem}
+.signup-row[hidden]{display:none}
+.signup input[type=email]{flex:1 1 16rem;min-width:0;background:#0a0a0a;color:var(--tx);border:2px solid #333;border-radius:4px;padding:.9rem 1.1rem;font:inherit;font-size:1.05rem}
+.signup input[type=email]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 20px rgba(255,215,0,.25)}
+.signup .early-btn{flex:0 0 auto;cursor:pointer;font-family:inherit}
+.signup .early-btn:disabled{opacity:.7;cursor:wait}
+.signup-msg{font-size:1.05rem;font-weight:700}
+.signup-msg.ok{color:var(--grn);font-size:1.35rem}
+.signup-msg.err{color:#ff6b6b}
+@media(max-width:560px){.signup-row{flex-direction:column}.signup input[type=email]{flex:0 0 auto;width:100%;text-align:center}.signup .early-btn{width:100%}}
