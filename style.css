@@ -86,3 +86,27 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 #jos .jos-rules{margin-top:2rem;max-width:46rem;font-size:1.1rem;font-weight:600}
 @media(max-width:860px){.hero{text-align:center;gap:1.2rem;padding-top:1.4rem}.hero-art img{width:min(190px,50vw)}}
 @media(max-width:380px){.hero{padding-top:1rem}.hero-art img{width:min(160px,46vw)}}
+
+/* Gawd section */
+#gawd .jos-name{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--pur);margin-bottom:.6rem}
+#gawd .sub{max-width:46rem}
+#gawd .card.soon{border-style:dashed}
+#gawd .card.soon h4{margin-top:.6rem}
+#jos a.card{display:block}
+/* Founder social row */
+.socials.founder{margin-top:1rem;align-items:center}
+.social-label{font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grn);opacity:.85}
+
+/* Early access signup */
+.early .sub{font-size:clamp(1.1rem,2vw,1.35rem);opacity:.9}
+.early-card{display:block;text-align:center;padding:2.6rem 2rem 2.4rem;background:radial-gradient(circle at 50% 0%,rgba(155,48,255,.22),transparent 60%),linear-gradient(160deg,#111,#0a0a0a)}
+.early-card h4{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:.9rem 0 1.2rem}
+.early-card ul{list-style:none;max-width:36rem;margin:0 auto 2rem;text-align:left}
+.early-card li{padding:.7rem 0 .7rem 1.6rem;border-bottom:1px solid #1c1c1c;position:relative;opacity:.9}
+.early-card li:before{content:"▸";color:var(--grn);position:absolute;left:0}
+.early-card li b{color:var(--gold)}
+.early-cta{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.early-btn{font-size:1.15rem;padding:1.15rem 3rem;box-shadow:0 0 40px rgba(255,215,0,.35)}
+.early-btn:hover{box-shadow:0 0 50px rgba(0,255,106,.4)}
+.early-note{font-size:.85rem;opacity:.7}
+@media(max-width:480px){.early-card{padding:2rem 1.2rem}.early-btn{width:100%;font-size:1.05rem;padding:1.05rem 1rem}}
