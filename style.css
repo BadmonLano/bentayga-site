@@ -74,3 +74,15 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 .jart .jtoy{opacity:0;transition:opacity .6s ease;z-index:4}.jart .jhood{transition:opacity .6s ease}
 @media(hover:hover){.jart:hover .jtoy{opacity:1}.jart:hover .jhood{opacity:0}}
 .jart.flip .jtoy,.jart:focus-visible .jtoy{opacity:1}.jart.flip .jhood{opacity:0}.jart{cursor:pointer}
+
+/* Hero: crest first, centered above the headline */
+.hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.6rem;padding-top:2.4rem}
+.hero-txt{display:flex;flex-direction:column;align-items:center}
+.hero h1,.hero h2,.hero .lead,.hero .drop-note{margin-left:auto;margin-right:auto}
+.hero .cta{justify-content:center}
+.hero-art img{width:min(240px,58vw)}
+#jos .jos-name{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--pur);margin-bottom:.6rem}
+#jos .sub{max-width:46rem}
+#jos .jos-rules{margin-top:2rem;max-width:46rem;font-size:1.1rem;font-weight:600}
+@media(max-width:860px){.hero{text-align:center;gap:1.2rem;padding-top:1.4rem}.hero-art img{width:min(190px,50vw)}}
+@media(max-width:380px){.hero{padding-top:1rem}.hero-art img{width:min(160px,46vw)}}
