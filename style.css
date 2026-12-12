@@ -124,3 +124,7 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 .signup-msg.ok{color:var(--grn);font-size:1.35rem}
 .signup-msg.err{color:#ff6b6b}
 @media(max-width:560px){.signup-row{flex-direction:column}.signup input[type=email]{flex:0 0 auto;width:100%;text-align:center}.signup .early-btn{width:100%}}
+
+/* Apps on JOS label */
+#jos .apps-label{margin-top:2rem;font-family:ui-monospace,monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grn)}
+#jos .apps-label + .grid3{margin-top:.9rem}
