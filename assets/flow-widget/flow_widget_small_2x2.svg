@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="507" viewBox="0 0 507 507">
+<defs><clipPath id="card"><rect width="507" height="507" rx="66" ry="66"/></clipPath>
+<linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5a0" stop-opacity="0.28"/><stop offset="1" stop-color="#00e5a0" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#card)">
+<rect x="0.0" y="0.0" width="507.0" height="507.0" rx="0.0" fill="#111720"/>
+<circle cx="47.7" cy="61.8" r="7.2" fill="#00e5a0"/>
+<text x="65.2" y="70.0" font-family="Space Mono, sans-serif" font-weight="700" font-size="24.0" fill="#e2e8f0" text-anchor="start" letter-spacing="1.92">FLOW CYCLE</text>
+<text x="40.0" y="232.0" font-family="Syne, sans-serif" font-weight="800" font-size="150.0" fill="#e2e8f0" text-anchor="start">34</text>
+<text x="380.3" y="232.0" font-family="Space Mono, sans-serif" font-weight="400" font-size="24.0" fill="#6b7785" text-anchor="start">/ 100</text>
+<text x="40.0" y="296.0" font-family="Syne, sans-serif" font-weight="700" font-size="54.0" fill="#00e5a0" text-anchor="start">Panic</text>
+<rect x="40.0" y="338.0" width="28.2" height="14.0" rx="7.0" fill="#00e5a0" opacity="0.45"/>
+<rect x="73.2" y="338.0" width="28.2" height="14.0" rx="7.0" fill="#00e5a0" opacity="0.45"/>
+<rect x="106.5" y="338.0" width="28.2" height="14.0" rx="7.0" fill="#00e5a0" opacity="0.45"/>
+<rect x="137.7" y="335.0" width="32.2" height="20.0" rx="10.0" fill="#00e5a0"/>
+<rect x="172.9" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="206.2" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="239.4" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="272.6" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="305.8" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="339.1" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="372.3" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="405.5" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<rect x="438.8" y="338.0" width="28.2" height="14.0" rx="7.0" fill="rgba(255,255,255,0.08)"/>
+<text x="40.0" y="384.0" font-family="Space Mono, sans-serif" font-weight="400" font-size="19.0" fill="#6b7785" text-anchor="start">ANGER</text>
+<text x="467.0" y="384.0" font-family="Space Mono, sans-serif" font-weight="400" font-size="19.0" fill="#6b7785" text-anchor="end">EUPHORIA</text>
+<text x="253.5" y="384.0" font-family="Space Mono, sans-serif" font-weight="700" font-size="19.0" fill="#9fe8c4" text-anchor="middle">4 OF 13</text>
+<path d="M40.0,408.0 L54.7,409.3 L69.4,409.3 L84.2,410.7 L98.9,412.0 L113.6,413.3 L128.3,413.3 L143.1,413.3 L157.8,412.0 L172.5,412.0 L187.2,412.0 L202.0,428.0 L216.7,410.7 L231.4,410.7 L246.1,410.7 L260.9,410.7 L275.6,410.7 L290.3,409.3 L305.0,410.7 L319.8,410.7 L334.5,410.7 L349.2,410.7 L363.9,432.0 L378.7,432.0 L393.4,432.0 L408.1,436.0 L422.8,430.7 L437.6,429.3 L452.3,429.3 L467.0,428.0 L467.0,440.0 L40.0,440.0 Z" fill="url(#sparkfill)"/>
+<path d="M40.0,408.0 L54.7,409.3 L69.4,409.3 L84.2,410.7 L98.9,412.0 L113.6,413.3 L128.3,413.3 L143.1,413.3 L157.8,412.0 L172.5,412.0 L187.2,412.0 L202.0,428.0 L216.7,410.7 L231.4,410.7 L246.1,410.7 L260.9,410.7 L275.6,410.7 L290.3,409.3 L305.0,410.7 L319.8,410.7 L334.5,410.7 L349.2,410.7 L363.9,432.0 L378.7,432.0 L393.4,432.0 L408.1,436.0 L422.8,430.7 L437.6,429.3 L452.3,429.3 L467.0,428.0" fill="none" stroke="#00e5a0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="467.0" cy="428.0" r="7.0" fill="#00e5a0"/>
+<circle cx="467.0" cy="428.0" r="13.3" fill="#00e5a0" opacity="0.22"/>
+<text x="40.0" y="476.0" font-family="Space Mono, sans-serif" font-weight="400" font-size="18.0" fill="#6b7785" text-anchor="start">Updated Dec 14, 10:17 AM ET</text>
+</g>
+</svg>
