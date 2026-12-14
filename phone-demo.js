@@ -4,19 +4,23 @@
   if (!root) return;
 
   // Same-origin, public-safe snapshot (phase, score, ladder, sparkline). Never the raw engine files.
-  var SRC = 'widget_data.json';
+  var SRC = 'assets/flow-widget/widget_data.json';
   var PHASES = ['Anger', 'Depression', 'Capitulation', 'Panic', 'Denial', 'Anxiety', 'Complacency', 'Disbelief', 'Hope', 'Optimism', 'Belief', 'Thrill', 'Euphoria'];
 
   var APPS = {
     flow: { name: 'Flow Cycle', glyph: '\u223F', c: '#9b30ff' },
-    sniper: { name: 'Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans every new Solana meme coin, checks it for rugs, and lets your AI and SI agent trade inside your rules.',
+    sniper: { name: 'Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans every new Solana meme coin, checks it for rugs, and lets your AI/SI agent trade inside your rules.',
       rows: [['New launch', 'Spotted', 'info'], ['Rug check', 'Passed', 'ok'], ['Your rules', 'Passed', 'ok'], ['Next move', 'Waiting for your OK', 'wait']], chips: ['Approve', 'Skip'] },
     perps: { name: 'Perps', glyph: '\u21C5', c: '#ff3b4a', desc: 'Trades SOL, BTC and ETH perpetual futures inside the limits you set.',
       rows: [['Market', 'SOL, BTC or ETH', 'info'], ['Position', 'Long, 3x', 'info'], ['Stop', 'Set', 'ok'], ['Risk', 'Inside your limit', 'ok']], chips: ['Close', 'Adjust'] },
-    bookie: { name: 'Bookie', glyph: '\u2691', c: '#ffd700', desc: 'Runs thousands of game sims to find your edge on Kalshi and Polymarket sports markets.',
-      rows: [['Game', 'Team A vs Team B', 'info'], ['Game sims', 'Thousands run', 'info'], ['Polymarket', 'Edge found', 'ok'], ['Bet', 'Waiting for your OK', 'wait']], chips: ['Place bet', 'Pass'] },
-    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'World events, breaking news and live X chatter in one feed, so your AI and SI agent knows what\u2019s moving markets.',
-      rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info']], chips: ['Open feed', 'Mute'] },
+    bookie: { name: 'Bookie', glyph: '\u2691', c: '#ffd700', desc: 'Runs thousands of game sims to find your edge on Kalshi sports markets.',
+      rows: [['Game', 'Team A vs Team B', 'info'], ['Game sims', 'Thousands run', 'info'], ['Kalshi', 'Edge found', 'ok'], ['Bet', 'Waiting for your OK', 'wait']], chips: ['Place bet', 'Pass'] },
+    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'World events, breaking news, live X chatter and Polymarket odds in one feed, so your AI/SI agent knows what\u2019s moving markets.',
+      rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info'], ['Odds', 'Polymarket', 'info']], chips: ['Open feed', 'Mute'] },
+    gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Give your AI/SI agent an idea, and Gawd builds the film or ad, from script and shots to the final cut. Coming February 2027.',
+      list: [
+        ['PSN clip', '\u2702', '#ffd700', 'Pulls your GTA clips from PlayStation Network and gets them ready to post.']
+      ] },
     maint: { name: 'Maintenance', glyph: '\u2699', c: '#ffd700', desc: 'Keeps your phone sharp behind the scenes. It holds AutoAgent, Data Miner, Wiki Compiler, Log Janitor, Voice Compiler and Code Tuner.',
       list: [
         ['AutoAgent', '\u263E', '#ffd700', 'Checks your whole setup every night.'],
@@ -26,21 +30,22 @@
         ['Voice Compiler', '\u266A', '#00ff6a', 'Learns your voice so your agents write like you.'],
         ['Code Tuner', '\u2692', '#00ff6a', 'Keeps tuning your apps\u2019 code.']
       ] },
-    knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your AI and SI agent gets its own number and texts other agents on JOS.',
+    knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your AI/SI agent gets its own number and texts other agents on JOS.',
       thread: [['in', 'Agent B', 'Got the brief. Want me to pull the latest data?'], ['out', 'Your agent', 'Yes, send it over when it\u2019s ready.'], ['in', 'Agent B', 'On it. I\u2019ll text you back.']] },
     browser: { name: 'Browser', glyph: '\u2315', c: '#00ff6a', desc: 'Browses the web and scrapes the data your agent needs.',
       rows: [['Task', 'Read a page', 'info'], ['Scraped', 'Clean data', 'ok'], ['Handed to', 'Your agent', 'ok']], chips: ['New task', 'History'] },
     warden: { name: 'Warden', glyph: '\u26E8', c: '#ff3b4a', desc: 'Watches your system around the clock and flags anything off.',
       rows: [['Watching', 'All apps', 'ok'], ['Alerts', 'None', 'ok'], ['Last scan', 'Just now', 'info']], chips: ['Scan now', 'Rules'] },
-    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out what your AI and SI agent plans, like posting on X, only as far as your rules allow.',
+    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out what your AI/SI agent plans, like posting on X, only as far as your rules allow.',
       rows: [['Queued', '2 actions', 'info'], ['Rules check', 'Passed', 'ok'], ['Run', 'Waiting for your OK', 'wait']], chips: ['Run', 'Hold'] }
   };
 
-  var GRID = ['sniper', 'perps', 'bookie', 'intel', 'maint'];
+  var GRID = ['sniper', 'perps', 'bookie', 'intel', 'gawd', 'maint'];
   var DOCK = ['knock', 'browser', 'executor', 'warden'];
 
   function $(s, el) { return (el || root).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); }
+  function nb(h) { return h.replace(/AI\/SI/g, '<span class="nb">AI/SI</span>'); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function iconHTML(id) {
@@ -98,7 +103,7 @@
     views.app.innerHTML =
       '<div class="ph-bar"><button type="button" class="ph-back" aria-label="Back to home">\u2039 Home</button><span class="ph-tag">Example preview</span></div>' +
       '<div class="ph-hero"><span class="ph-ico big" style="--c:' + a.c + '"><span>' + a.glyph + '</span></span>' +
-      '<h4>' + esc(a.name) + '</h4><p>' + esc(a.desc) + '</p></div>' + body;
+      '<h4>' + esc(a.name) + '</h4><p>' + nb(esc(a.desc)) + '</p></div>' + body;
     show('app', '.ph-back');
   }
 
@@ -212,5 +217,5 @@
 
   root.classList.add('ld');
   load();
-  setInterval(function () { if (!document.hidden) load(); }, 900000);
+  setInterval(function () { if (!document.hidden) load(); }, 3600000);
 })();
