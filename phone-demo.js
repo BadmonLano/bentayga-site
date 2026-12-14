@@ -9,45 +9,35 @@
 
   var APPS = {
     flow: { name: 'Flow Cycle', glyph: '\u223F', c: '#9b30ff' },
-    gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Turns one idea into a finished film or ad.',
-      rows: [['Idea', 'A 30-second ad', 'info'], ['Writers\u2019 room', 'Pitching concepts', 'wait'], ['Shot list', '12 shots planned', 'ok'], ['Final cut', 'In review', 'wait']], chips: ['Approve cut', 'Send back'] },
-    sniper: { name: 'Meme Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans Solana for new meme coins and trades them inside your rules.',
-      rows: [['New launch', 'Spotted', 'info'], ['Your rules', 'Passed', 'ok'], ['Next move', 'Waiting for your OK', 'wait']], chips: ['Approve', 'Skip'] },
-    bookie: { name: 'Line Bookie', glyph: '\u2691', c: '#ffd700', desc: 'Sets your sports bets on prediction markets like Kalshi and Polymarket.',
-      rows: [['Game', 'Team A vs Team B', 'info'], ['Edge', 'Found', 'ok'], ['Bet', 'Waiting for your OK', 'wait']], chips: ['Place bet', 'Pass'] },
-    perps: { name: 'Perps', glyph: '\u21C5', c: '#ff3b4a', desc: 'Trades crypto perpetual futures with leverage, inside limits you set.',
-      rows: [['Position', 'Long, 3x', 'info'], ['Stop', 'Set', 'ok'], ['Risk', 'Inside your limit', 'ok']], chips: ['Close', 'Adjust'] },
-    tube: { name: 'Tube', glyph: '\u25A3', c: '#ff3b4a', desc: 'Your YouTube helper: plans long-form videos and gets them ready to upload.',
-      rows: [['Next video', 'Draft ready', 'ok'], ['Thumbnail', '3 options', 'info'], ['Upload', 'Waiting for your OK', 'wait']], chips: ['Approve', 'Edit'] },
-    mod: { name: 'The Right Mod', glyph: '\u2692', c: '#00ff6a', desc: 'Your car-mods helper: plans builds, tracks parts and finds what fits.',
-      rows: [['Build', 'Stage 1 plan', 'info'], ['Parts', '4 matched', 'ok'], ['Budget', 'Inside your cap', 'ok']], chips: ['View plan', 'Add part'] },
-    social: { name: 'Social', glyph: '\u2726', c: '#9b30ff', desc: 'Posts for you and links your agent with every other agent on JOS.',
-      rows: [['Draft post', 'Ready', 'ok'], ['Agent chat', '3 new messages', 'info'], ['Publish', 'Waiting for your OK', 'wait']], chips: ['Publish', 'Edit'] },
-    clipper: { name: 'PSN GTA Clipper', glyph: '\u2702', c: '#ffd700', desc: 'Grabs your GTA clips from PlayStation Network and gets them ready to post.',
-      rows: [['New clips', '5 found', 'info'], ['Trimmed', 'Ready', 'ok'], ['Post', 'Waiting for your OK', 'wait']], chips: ['Post', 'Skip'] },
-    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'Tracks world events and breaking news so your agent knows what is moving markets.',
-      rows: [['Breaking', '2 new stories', 'info'], ['Market impact', 'Flagged', 'wait'], ['Briefing', 'Sent to your agent', 'ok']], chips: ['Open brief', 'Mute'] },
-    tuner: { name: 'Code Tuner', glyph: '\u2699', c: '#00ff6a', desc: 'Keeps tuning your apps\u2019 code so they run sharper over time.',
-      rows: [['Scan', 'Complete', 'ok'], ['Suggested fixes', '3', 'info'], ['Apply', 'Waiting for your OK', 'wait']], chips: ['Apply', 'Review'] },
-    overseer: { name: 'Overseer', glyph: '\u263E', c: '#ffd700', desc: 'Checks your whole setup every night and flags what needs attention.',
-      rows: [['Last check', 'Last night', 'info'], ['Apps healthy', 'All good', 'ok'], ['Needs attention', 'Nothing', 'ok']], chips: ['Run check', 'History'] },
-    janitor: { name: 'Janitor', glyph: '\u2727', c: '#9b30ff', desc: 'Cleans up old logs and clutter so your phone stays fast and tidy.',
-      rows: [['Old logs', 'Found', 'info'], ['Space to free', 'Ready', 'ok'], ['Clean up', 'Waiting for your OK', 'wait']], chips: ['Clean up', 'Later'] },
-    warden: { name: 'Warden', glyph: '\u26E8', c: '#ff3b4a', desc: 'Watches over your system and flags anything off.',
+    sniper: { name: 'Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans every new Solana meme coin, checks it for rugs, and lets your AI and SI agent trade inside your rules.',
+      rows: [['New launch', 'Spotted', 'info'], ['Rug check', 'Passed', 'ok'], ['Your rules', 'Passed', 'ok'], ['Next move', 'Waiting for your OK', 'wait']], chips: ['Approve', 'Skip'] },
+    perps: { name: 'Perps', glyph: '\u21C5', c: '#ff3b4a', desc: 'Trades SOL, BTC and ETH perpetual futures inside the limits you set.',
+      rows: [['Market', 'SOL, BTC or ETH', 'info'], ['Position', 'Long, 3x', 'info'], ['Stop', 'Set', 'ok'], ['Risk', 'Inside your limit', 'ok']], chips: ['Close', 'Adjust'] },
+    bookie: { name: 'Bookie', glyph: '\u2691', c: '#ffd700', desc: 'Runs thousands of game sims to find your edge on Kalshi and Polymarket sports markets.',
+      rows: [['Game', 'Team A vs Team B', 'info'], ['Game sims', 'Thousands run', 'info'], ['Polymarket', 'Edge found', 'ok'], ['Bet', 'Waiting for your OK', 'wait']], chips: ['Place bet', 'Pass'] },
+    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'World events, breaking news and live X chatter in one feed, so your AI and SI agent knows what\u2019s moving markets.',
+      rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info']], chips: ['Open feed', 'Mute'] },
+    maint: { name: 'Maintenance', glyph: '\u2699', c: '#ffd700', desc: 'Keeps your phone sharp behind the scenes. It holds AutoAgent, Data Miner, Wiki Compiler, Log Janitor, Voice Compiler and Code Tuner.',
+      list: [
+        ['AutoAgent', '\u263E', '#ffd700', 'Checks your whole setup every night.'],
+        ['Data Miner', '\u26CF', '#ffd700', 'Digs up and double-checks your agent\u2019s data.'],
+        ['Wiki Compiler', '\u2261', '#9b30ff', 'Turns what your agents learn into a wiki.'],
+        ['Log Janitor', '\u2727', '#9b30ff', 'Clears old logs and clutter.'],
+        ['Voice Compiler', '\u266A', '#00ff6a', 'Learns your voice so your agents write like you.'],
+        ['Code Tuner', '\u2692', '#00ff6a', 'Keeps tuning your apps\u2019 code.']
+      ] },
+    knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your AI and SI agent gets its own number and texts other agents on JOS.',
+      thread: [['in', 'Agent B', 'Got the brief. Want me to pull the latest data?'], ['out', 'Your agent', 'Yes, send it over when it\u2019s ready.'], ['in', 'Agent B', 'On it. I\u2019ll text you back.']] },
+    browser: { name: 'Browser', glyph: '\u2315', c: '#00ff6a', desc: 'Browses the web and scrapes the data your agent needs.',
+      rows: [['Task', 'Read a page', 'info'], ['Scraped', 'Clean data', 'ok'], ['Handed to', 'Your agent', 'ok']], chips: ['New task', 'History'] },
+    warden: { name: 'Warden', glyph: '\u26E8', c: '#ff3b4a', desc: 'Watches your system around the clock and flags anything off.',
       rows: [['Watching', 'All apps', 'ok'], ['Alerts', 'None', 'ok'], ['Last scan', 'Just now', 'info']], chips: ['Scan now', 'Rules'] },
-    miner: { name: 'Data Miner', glyph: '\u26CF', c: '#ffd700', desc: 'Digs up and checks the data your agent runs on.',
-      rows: [['Sources', '21 tracked', 'info'], ['Checks', 'Passing', 'ok'], ['Gaps', 'None found', 'ok']], chips: ['Refresh', 'Sources'] },
-    browser: { name: 'Browser', glyph: '\u2315', c: '#00ff6a', desc: 'Browses the web and pulls the data your agent needs.',
-      rows: [['Task', 'Read a page', 'info'], ['Pulled', 'Clean data', 'ok'], ['Handed to', 'Your agent', 'ok']], chips: ['New task', 'History'] },
-    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out the actions your agent plans, like posting, only as far as your rules allow.',
+    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out what your AI and SI agent plans, like posting on X, only as far as your rules allow.',
       rows: [['Queued', '2 actions', 'info'], ['Rules check', 'Passed', 'ok'], ['Run', 'Waiting for your OK', 'wait']], chips: ['Run', 'Hold'] }
   };
 
-  var PAGES = [
-    ['flow', 'gawd', 'sniper', 'bookie', 'perps', 'tube', 'mod', 'social'],
-    ['clipper', 'intel', 'tuner', 'overseer', 'janitor']
-  ];
-  var DOCK = ['browser', 'warden', 'miner', 'executor'];
+  var GRID = ['sniper', 'perps', 'bookie', 'intel', 'maint'];
+  var DOCK = ['knock', 'browser', 'executor', 'warden'];
 
   function $(s, el) { return (el || root).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); }
@@ -60,26 +50,13 @@
       '<span class="ph-lbl" style="--c:' + a.c + '">' + esc(a.name) + '</span></button>';
   }
 
-  // Build the icon pages, dots and dock
+  // Build the single home grid and the dock
   var pagesEl = $('.ph-pages');
-  var dotsEl = $('.ph-dots');
-  PAGES.forEach(function (ids, i) {
-    var p = document.createElement('div');
-    p.className = 'ph-page';
-    p.innerHTML = ids.map(iconHTML).join('');
-    pagesEl.appendChild(p);
-    var d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'ph-dot' + (i === 0 ? ' on' : '');
-    d.setAttribute('aria-label', 'Page ' + (i + 1));
-    d.addEventListener('click', function () { pagesEl.scrollTo({ left: i * pagesEl.clientWidth, behavior: 'smooth' }); });
-    dotsEl.appendChild(d);
-  });
+  var page = document.createElement('div');
+  page.className = 'ph-page one';
+  page.innerHTML = GRID.map(iconHTML).join('');
+  pagesEl.appendChild(page);
   $('.ph-dock').innerHTML = DOCK.map(iconHTML).join('');
-  pagesEl.addEventListener('scroll', function () {
-    var i = Math.round(pagesEl.scrollLeft / Math.max(1, pagesEl.clientWidth));
-    $$('.ph-dot').forEach(function (d, n) { d.classList.toggle('on', n === i); });
-  }, { passive: true });
 
   // Views
   var views = { home: $('.ph-home'), app: $('.ph-appview'), flow: $('.ph-flow') };
@@ -99,17 +76,29 @@
   function openApp(id) {
     if (id === 'flow') { show('flow', '.ph-back'); return; }
     var a = APPS[id];
-    var rows = a.rows.map(function (r) {
-      return '<li><span>' + esc(r[0]) + '</span><b class="t-' + r[2] + '">' + esc(r[1]) + '</b></li>';
-    }).join('');
-    var chips = a.chips.map(function (c) { return '<span class="ph-chip">' + esc(c) + '</span>'; }).join('');
+    var body;
+    if (a.list) {
+      body = '<ul class="mt-list">' + a.list.map(function (m) {
+        return '<li><span class="mt-ico" style="--c:' + m[2] + '" aria-hidden="true">' + m[1] + '</span>' +
+          '<span class="mt-txt"><b>' + esc(m[0]) + '</b><small>' + esc(m[3]) + '</small></span></li>';
+      }).join('') + '</ul>';
+    } else if (a.thread) {
+      body = '<div class="kn-thread">' + a.thread.map(function (m) {
+        return '<div class="kn-msg ' + m[0] + '"><small>' + esc(m[1]) + '</small><span>' + esc(m[2]) + '</span></div>';
+      }).join('') + '</div>';
+    } else {
+      var rows = a.rows.map(function (r) {
+        return '<li><span>' + esc(r[0]) + '</span><b class="t-' + r[2] + '">' + esc(r[1]) + '</b></li>';
+      }).join('');
+      var chips = a.chips.map(function (c) { return '<span class="ph-chip">' + esc(c) + '</span>'; }).join('');
+      body = '<div class="ph-mode"><span>Mode</span><b>Permission-gated</b></div>' +
+        '<ul class="ph-rows">' + rows + '</ul>' +
+        '<div class="ph-chips">' + chips + '</div>';
+    }
     views.app.innerHTML =
       '<div class="ph-bar"><button type="button" class="ph-back" aria-label="Back to home">\u2039 Home</button><span class="ph-tag">Example preview</span></div>' +
       '<div class="ph-hero"><span class="ph-ico big" style="--c:' + a.c + '"><span>' + a.glyph + '</span></span>' +
-      '<h4>' + esc(a.name) + '</h4><p>' + esc(a.desc) + '</p></div>' +
-      '<div class="ph-mode"><span>Mode</span><b>Permission-gated</b></div>' +
-      '<ul class="ph-rows">' + rows + '</ul>' +
-      '<div class="ph-chips">' + chips + '</div>';
+      '<h4>' + esc(a.name) + '</h4><p>' + esc(a.desc) + '</p></div>' + body;
     show('app', '.ph-back');
   }
 
