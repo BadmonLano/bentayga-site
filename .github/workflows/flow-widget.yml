@@ -1,9 +1,6 @@
 name: Refresh Flow Cycle widget data
 
 on:
-  schedule:
-    # Twice an hour so a dropped GitHub schedule event never leaves the widget stale for long; commits only when Flow data changed.
-    - cron: "19,49 * * * *"
   workflow_dispatch:
 
 permissions:
