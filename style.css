@@ -302,3 +302,6 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 .pn-dot.on:before{background:var(--gold)}
 #jos .risk-line{margin-top:1rem;font-weight:800;color:var(--gold);letter-spacing:.02em}
 footer .foot-note{margin-top:.5rem;font-size:.8rem}
+.hero h1{text-transform:uppercase}
+.hero .si-note{margin:.55rem auto 0;font-size:.86rem;line-height:1.4;opacity:.68;max-width:36rem}
+@media(max-width:380px){.hero .si-note{font-size:.8rem;margin-top:.4rem}}
