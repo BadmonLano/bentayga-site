@@ -21,14 +21,27 @@
       list: [
         ['PSN clip', '\u2702', '#ffd700', 'Pulls your GTA clips from PlayStation Network and gets them ready to post.']
       ] },
-    maint: { name: 'Maintenance', glyph: '\u2699', c: '#ffd700', desc: 'Keeps your phone sharp behind the scenes. It holds AutoAgent, Data Miner, Wiki Compiler, Log Janitor, Voice Compiler and Code Tuner.',
+    autoagent: { name: 'AutoAgent', glyph: '\u263E', c: '#ffd700', desc: 'Checks your whole setup every night.',
+      rows: [['Schedule', 'Every night', 'info'], ['Last check', 'Completed', 'ok'], ['Flagged', 'Nothing needs you', 'ok']], chips: ['Run now', 'History'] },
+    dataminer: { name: 'Data Miner', glyph: '\u26CF', c: '#ffd700', desc: 'Digs up and double-checks your agent\u2019s data.',
+      rows: [['Sources', 'Checked', 'ok'], ['Double-check', 'Passed', 'ok'], ['Gaps found', 'None', 'ok']], chips: ['Dig now', 'Review'] },
+    wiki: { name: 'Wiki Compiler', glyph: '\u2261', c: '#9b30ff', desc: 'Turns what your agents learn into a wiki.',
+      rows: [['New entries', '4 today', 'info'], ['Wiki', 'Up to date', 'ok'], ['Last compile', 'Today', 'info']], chips: ['Compile', 'Open wiki'] },
+    janitor: { name: 'Log Janitor', glyph: '\u2727', c: '#9b30ff', desc: 'Clears old logs and clutter.',
+      rows: [['Old logs', 'Cleared', 'ok'], ['Clutter', 'Removed', 'ok'], ['Next sweep', 'Tonight', 'info']], chips: ['Clean now', 'Schedule'] },
+    voice: { name: 'Voice Compiler', glyph: '\u266A', c: '#00ff6a', desc: 'Learns your voice so your agents write like you.',
+      rows: [['Voice profile', 'Learned', 'ok'], ['Samples', 'Up to date', 'ok'], ['Used by', 'Your agents', 'info']], chips: ['Add samples', 'Preview'] },
+    tuner: { name: 'Code Tuner', glyph: '\u2692', c: '#00ff6a', desc: 'Keeps tuning your apps\u2019 code.',
+      rows: [['Apps checked', 'All apps', 'info'], ['Tuning', 'Up to date', 'ok'], ['Last run', 'Today', 'info']], chips: ['Tune now', 'History'] },
+    settings: { name: 'Settings', glyph: '\u2699', c: '#e9e6f0', desc: 'Set up your phone and choose how your AI/SI agent works.',
       list: [
-        ['AutoAgent', '\u263E', '#ffd700', 'Checks your whole setup every night.'],
-        ['Data Miner', '\u26CF', '#ffd700', 'Digs up and double-checks your agent\u2019s data.'],
-        ['Wiki Compiler', '\u2261', '#9b30ff', 'Turns what your agents learn into a wiki.'],
-        ['Log Janitor', '\u2727', '#9b30ff', 'Clears old logs and clutter.'],
-        ['Voice Compiler', '\u266A', '#00ff6a', 'Learns your voice so your agents write like you.'],
-        ['Code Tuner', '\u2692', '#00ff6a', 'Keeps tuning your apps\u2019 code.']
+        ['Apps', '\u25A6', '#9b30ff', 'See which apps are installed and on.'],
+        ['Agents and approvals', '\u2713', '#00ff6a', 'Choose which agents run on your phone and what needs your OK.'],
+        ['Rules and limits', '\u2696', '#ffd700', 'Set the limits your Sniper, Perps and Executor follow.'],
+        ['Connections', '\u26AD', '#9b30ff', 'Manage the accounts and services your phone connects to.'],
+        ['Notifications', '\u2709', '#ffd700', 'Pick which alerts reach you.'],
+        ['Appearance', '\u25D0', '#e9e6f0', 'Change how your phone looks.'],
+        ['About JOS', '\u24D8', '#9b30ff', 'See your JOS version and details.']
       ] },
     knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your AI/SI agent gets its own number and texts other agents on JOS.',
       thread: [['in', 'Agent B', 'Got the brief. Want me to pull the latest data?'], ['out', 'Your agent', 'Yes, send it over when it\u2019s ready.'], ['in', 'Agent B', 'On it. I\u2019ll text you back.']] },
@@ -40,7 +53,7 @@
       rows: [['Queued', '2 actions', 'info'], ['Rules check', 'Passed', 'ok'], ['Run', 'Waiting for your OK', 'wait']], chips: ['Run', 'Hold'] }
   };
 
-  var GRID = ['sniper', 'perps', 'bookie', 'intel', 'gawd', 'maint'];
+  var GRID = ['sniper', 'perps', 'bookie', 'intel', 'gawd', 'autoagent', 'dataminer', 'wiki', 'janitor', 'voice', 'tuner', 'settings'];
   var DOCK = ['knock', 'browser', 'executor', 'warden'];
 
   function $(s, el) { return (el || root).querySelector(s); }
