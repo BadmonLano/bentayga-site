@@ -53,6 +53,32 @@
       rows: [['Queued', '2 actions', 'info'], ['Rules check', 'Passed', 'ok'], ['Run', 'Waiting for your OK', 'wait']], chips: ['Run', 'Hold'] }
   };
 
+  // Example data only. Nothing here is real, and nothing is fetched.
+  var PNL = {
+    total: '$12,480', today: '+$186', week: '+$557', win: '64%', agents: '5 of 5 OK', check: 'Warden, 2 min ago',
+    equity: [11890, 11940, 11910, 12010, 11980, 12090, 12050, 12170, 12120, 12240, 12210, 12330, 12294, 12480],
+    apps: [
+      { id: 'sniper', name: 'Sniper', bal: '$3,120', day: '+$64', wk: '+$212', open: 'No open trade', last: 'Sold, +$38', nowS: 'None', lastS: '+$38' },
+      { id: 'perps', name: 'Perps', bal: '$6,850', day: '+$142', wk: '+$390', open: 'SOL long, 3x', last: 'Long, +$42', nowS: 'SOL long 3x', lastS: '+$42' },
+      { id: 'bookie', name: 'Bookie', bal: '$2,510', day: '\u2212$20', wk: '\u2212$45', open: 'Team A vs Team B', last: 'Lost, \u2212$30', nowS: 'A vs B', lastS: '\u2212$30' }
+    ],
+    alerts: [
+      ['Sniper wants to buy, approve?', '2m', 'wait'], ['Bookie needs your OK on a bet', '9m', 'wait'],
+      ['Perps closed a long +$42', '1h', 'ok'], ['Warden: all clear', '2h', 'ok']
+    ],
+    unread: 3
+  };
+  function pc(v) { return v.charAt(0) === '\u2212' ? 't-bad' : 't-ok'; }
+
+  APPS.dashboard = { name: 'Dashboard', glyph: '\u25A4', c: '#ffd700', tag: 'Example data', desc: 'A quick look at how your agents are doing, without opening each app.',
+    list: [['Total balance', '$', '#ffd700', PNL.total + '. ' + PNL.today + ' today, ' + PNL.week + ' in 7d.']]
+      .concat(PNL.apps.map(function (m) {
+        var a = APPS[m.id];
+        return [a.name, a.glyph, a.c, m.bal + '. ' + m.day + ' today, ' + m.wk + ' in 7d. Now: ' + m.open + '. Last: ' + m.last + '.'];
+      }))
+      .concat([['Agents', '\u2713', '#00ff6a', PNL.agents + '. Win rate ' + PNL.win + ' over 7 days. Last check: ' + PNL.check + '.']])
+      .concat(PNL.alerts.slice(0, 3).map(function (n) { return [n[2] === 'wait' ? 'Needs your OK' : 'Update', '\u2709', n[2] === 'wait' ? '#ffd700' : '#00ff6a', n[0] + ' (' + n[1] + ' ago)']; })) };
+
   var GRID = ['sniper', 'perps', 'bookie', 'intel', 'gawd', 'autoagent', 'dataminer', 'wiki', 'janitor', 'voice', 'tuner', 'settings'];
   var DOCK = ['knock', 'browser', 'executor', 'warden'];
 
@@ -114,7 +140,7 @@
         '<div class="ph-chips">' + chips + '</div>';
     }
     views.app.innerHTML =
-      '<div class="ph-bar"><button type="button" class="ph-back" aria-label="Back to home">\u2039 Home</button><span class="ph-tag">Example preview</span></div>' +
+      '<div class="ph-bar"><button type="button" class="ph-back" aria-label="Back to home">\u2039 Home</button><span class="ph-tag">' + esc(a.tag || 'Example preview') + '</span></div>' +
       '<div class="ph-hero"><span class="ph-ico big" style="--c:' + a.c + '"><span>' + a.glyph + '</span></span>' +
       '<h4>' + esc(a.name) + '</h4><p>' + nb(esc(a.desc)) + '</p></div>' + body;
     show('app', '.ph-back');
@@ -125,6 +151,8 @@
     if (!t || !root.contains(t)) return;
     if (t.classList.contains('ph-app')) { openApp(t.getAttribute('data-app')); }
     else if (t.classList.contains('ph-widget')) { openApp('flow'); }
+    else if (t.classList.contains('pn-page')) { openApp('dashboard'); }
+    else if (t.classList.contains('pn-dot')) { pnPage(+t.getAttribute('data-i')); }
     else if (t.classList.contains('ph-back') || t.classList.contains('ph-homebar')) { show('home'); }
   });
   document.addEventListener('keydown', function (e) {
@@ -209,6 +237,41 @@
       Array.isArray(d.sparkline) && d.sparkline.length > 1 &&
       d.sparkline.every(function (p) { return p && typeof p.score === 'number'; });
   }
+
+  // Home-screen dashboard widget: two pages (Wallets & PnL, Agents & alerts), tap opens the Dashboard
+  function pnPage(i) { var tr = $('.pn-track'); if (tr) tr.scrollTo({ left: tr.clientWidth * i, behavior: 'smooth' }); }
+  function buildPnl() {
+    var el = $('.ph-pnl'); if (!el) return;
+    var eq = PNL.equity.map(function (v) { return { score: v }; });
+    var rows = PNL.apps.map(function (m) {
+      var a = APPS[m.id];
+      return '<span class="pn-row" style="--c:' + a.c + '"><b class="pn-n">' + esc(a.name) + '</b><b class="pn-bal">' + esc(m.bal) + '</b>' +
+        '<span class="pn-d ' + pc(m.day) + '">' + esc(m.day) + '</span>' +
+        '<span class="pn-tr"><small>Now</small> ' + esc(m.nowS) + '</span>' +
+        '<span class="pn-tr"><small>Last</small> <b class="' + pc(m.lastS) + '">' + esc(m.lastS) + '</b></span></span>';
+    }).join('');
+    var p1 = '<button type="button" class="pn-page" aria-label="Wallets and PnL, example data. Open the dashboard">' +
+      '<span class="pn-tot"><span class="pn-tl"><small>Total balance</small><b>' + PNL.total + '</b><em class="t-ok">' + PNL.today + ' today</em></span>' +
+      '<span class="pn-tr2"><span class="pn-ex">Example data</span><span class="pn-spark" aria-hidden="true">' + spark(eq, 200, 60, false) + '</span></span></span>' +
+      '<span class="pn-rows">' + rows + '</span></button>';
+    var tiles = [['Agents', PNL.agents, 't-ok'], ['Win rate', PNL.win, 't-ok'], ['Last check', 'Warden 2m', 't-info']]
+      .map(function (t) { return '<span class="pn-tile"><small>' + t[0] + '</small><b class="' + t[2] + '">' + t[1] + '</b></span>'; }).join('') +
+      '<span class="pn-tile pn-flow"><small><i class="fx-dot"></i>Flow live</small><b><span class="fx-phase">Loading</span> &middot; <span class="fx-score">&mdash;</span></b></span>';
+    var al = PNL.alerts.slice(0, 2).map(function (n) {
+      return '<span class="pn-nt"><i class="' + n[2] + '"></i><span>' + esc(n[0]) + '</span><small>' + n[1] + '</small></span>';
+    }).join('');
+    var p2 = '<button type="button" class="pn-page" aria-label="Agents and alerts, example data. Open the dashboard">' +
+      '<span class="pn-head"><span class="pn-k">Agents &amp; alerts <i class="pn-cnt" aria-label="' + PNL.unread + ' unread">' + PNL.unread + ' new</i></span><span class="pn-ex">Example data</span></span>' +
+      '<span class="pn-tiles">' + tiles + '</span><span class="pn-alerts">' + al + '</span></button>';
+    el.innerHTML = '<div class="pn-track">' + p1 + p2 + '</div>' +
+      '<div class="pn-dots"><button type="button" class="pn-dot on" data-i="0" aria-label="Wallets and PnL"></button><button type="button" class="pn-dot" data-i="1" aria-label="Agents and alerts"></button></div>';
+    var tr = $('.pn-track', el), dots = $$('.pn-dot', el);
+    tr.addEventListener('scroll', function () {
+      var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+      dots.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    }, { passive: true });
+  }
+  buildPnl();
 
   var haveData = false;
   function load() {
