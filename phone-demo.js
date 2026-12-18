@@ -19,7 +19,7 @@
       rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info'], ['Odds', 'Polymarket', 'info']], chips: ['Open feed', 'Mute'] },
     gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Give your AI/SI agent an idea, and Gawd builds the film or ad, from script and shots to the final cut. Coming February 2027.',
       list: [
-        ['CLIPPA', '\u2702', '#ffd700', 'Pulls your GTA clips from PlayStation Network and gets them ready to post.']
+        ['CLIPPA', '\u2702', '#ffd700', 'Pulls your PS5 clips and screenshots, plus clips friends share in PSN messages, like grabbing GTA clips.']
       ] },
     autoagent: { name: 'AutoAgent', glyph: '\u263E', c: '#ffd700', desc: 'Checks your whole setup every night.',
       rows: [['Schedule', 'Every night', 'info'], ['Last check', 'Completed', 'ok'], ['Flagged', 'Nothing needs you', 'ok']], chips: ['Run now', 'History'] },
@@ -256,7 +256,7 @@
       '<span class="pn-rows">' + rows + '</span></button>';
     var tiles = [['Agents', PNL.agents, 't-ok'], ['Win rate', PNL.win, 't-ok'], ['Last check', 'Warden 2m', 't-info']]
       .map(function (t) { return '<span class="pn-tile"><small>' + t[0] + '</small><b class="' + t[2] + '">' + t[1] + '</b></span>'; }).join('') +
-      '<span class="pn-tile pn-flow"><small><i class="fx-dot"></i>Flow live</small><b><span class="fx-phase">Loading</span> &middot; <span class="fx-score">&mdash;</span></b></span>';
+      '<span class="pn-tile pn-flow"><small><i class="fx-dot"></i>Flow live</small><b><span class="fx-phase">Loading</span> &middot; <span class="fx-score">--</span></b></span>';
     var al = PNL.alerts.slice(0, 2).map(function (n) {
       return '<span class="pn-nt"><i class="' + n[2] + '"></i><span>' + esc(n[0]) + '</span><small>' + n[1] + '</small></span>';
     }).join('');
