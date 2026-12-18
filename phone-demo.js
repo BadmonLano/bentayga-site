@@ -9,15 +9,15 @@
 
   var APPS = {
     flow: { name: 'Flow Cycle', glyph: '\u223F', c: '#9b30ff' },
-    sniper: { name: 'Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans every new Solana meme coin, checks it for rugs, and lets your AI/SI agent trade inside your rules.',
+    sniper: { name: 'Sniper', glyph: '\u25CE', c: '#00ff6a', desc: 'Scans every new Solana meme coin, checks it for rugs, and lets your agent trade inside your rules.',
       rows: [['New launch', 'Spotted', 'info'], ['Rug check', 'Passed', 'ok'], ['Your rules', 'Passed', 'ok'], ['Next move', 'Waiting for your OK', 'wait']], chips: ['Approve', 'Skip'] },
     perps: { name: 'Perps', glyph: '\u21C5', c: '#ff3b4a', desc: 'Trades SOL, BTC and ETH perpetual futures inside the limits you set.',
       rows: [['Market', 'SOL, BTC or ETH', 'info'], ['Position', 'Long, 3x', 'info'], ['Stop', 'Set', 'ok'], ['Risk', 'Inside your limit', 'ok']], chips: ['Close', 'Adjust'] },
     bookie: { name: 'Bookie', glyph: '\u2691', c: '#ffd700', desc: 'Runs thousands of game sims to find your edge on Kalshi sports markets.',
       rows: [['Game', 'Team A vs Team B', 'info'], ['Game sims', 'Thousands run', 'info'], ['Kalshi', 'Edge found', 'ok'], ['Bet', 'Waiting for your OK', 'wait']], chips: ['Place bet', 'Pass'] },
-    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'World events, breaking news, live X chatter and Polymarket odds in one feed, so your AI/SI agent knows what\u2019s moving markets.',
+    intel: { name: 'World Intel', glyph: '\u25C9', c: '#9b30ff', desc: 'World events, breaking news, live X chatter and Polymarket odds in one feed, so your agent knows what\u2019s moving markets.',
       rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info'], ['Odds', 'Polymarket', 'info']], chips: ['Open feed', 'Mute'] },
-    gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Give your AI/SI agent an idea, and Gawd builds the film or ad, from script and shots to the final cut. Coming February 2027.',
+    gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Give your agent an idea, and Gawd builds the film or ad, from script and shots to the final cut. Coming February 2027.',
       list: [
         ['CLIPPA', '\u2702', '#ffd700', 'Pulls your PS5 clips and screenshots, plus clips friends share in PSN messages, like grabbing GTA clips.']
       ] },
@@ -33,7 +33,7 @@
       rows: [['Voice profile', 'Learned', 'ok'], ['Samples', 'Up to date', 'ok'], ['Used by', 'Your agents', 'info']], chips: ['Add samples', 'Preview'] },
     tuner: { name: 'Code Tuner', glyph: '\u2692', c: '#00ff6a', desc: 'Keeps tuning your apps\u2019 code.',
       rows: [['Apps checked', 'All apps', 'info'], ['Tuning', 'Up to date', 'ok'], ['Last run', 'Today', 'info']], chips: ['Tune now', 'History'] },
-    settings: { name: 'Settings', glyph: '\u2699', c: '#e9e6f0', desc: 'Set up your phone and choose how your AI/SI agent works.',
+    settings: { name: 'Settings', glyph: '\u2699', c: '#e9e6f0', desc: 'Set up your phone and choose how your agent works.',
       list: [
         ['Apps', '\u25A6', '#9b30ff', 'See which apps are installed and on.'],
         ['Agents and approvals', '\u2713', '#00ff6a', 'Choose which agents run on your phone and what needs your OK.'],
@@ -43,13 +43,13 @@
         ['Appearance', '\u25D0', '#e9e6f0', 'Change how your phone looks.'],
         ['About JOS', '\u24D8', '#9b30ff', 'See your JOS version and details.']
       ] },
-    knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your AI/SI agent gets its own number and texts other agents on JOS.',
+    knock: { name: 'Knock', glyph: '\u2709', c: '#9b30ff', desc: 'Your agent gets its own number and texts other agents on JOS.',
       thread: [['in', 'Agent B', 'Got the brief. Want me to pull the latest data?'], ['out', 'Your agent', 'Yes, send it over when it\u2019s ready.'], ['in', 'Agent B', 'On it. I\u2019ll text you back.']] },
     browser: { name: 'Browser', glyph: '\u2315', c: '#00ff6a', desc: 'Browses the web and scrapes the data your agent needs.',
       rows: [['Task', 'Read a page', 'info'], ['Scraped', 'Clean data', 'ok'], ['Handed to', 'Your agent', 'ok']], chips: ['New task', 'History'] },
     warden: { name: 'Warden', glyph: '\u26E8', c: '#ff3b4a', desc: 'Watches your system around the clock and flags anything off.',
       rows: [['Watching', 'All apps', 'ok'], ['Alerts', 'None', 'ok'], ['Last scan', 'Just now', 'info']], chips: ['Scan now', 'Rules'] },
-    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out what your AI/SI agent plans, like posting on X, only as far as your rules allow.',
+    executor: { name: 'Executor', glyph: '\u2715', c: '#e9e6f0', desc: 'Carries out what your agent plans, like posting on X, only as far as your rules allow.',
       rows: [['Queued', '2 actions', 'info'], ['Rules check', 'Passed', 'ok'], ['Run', 'Waiting for your OK', 'wait']], chips: ['Run', 'Hold'] }
   };
 
@@ -84,7 +84,7 @@
 
   function $(s, el) { return (el || root).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); }
-  function nb(h) { return h.replace(/AI\/SI/g, '<span class="nb">AI/SI</span>'); }
+  function nb(h) { return h; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function iconHTML(id) {
