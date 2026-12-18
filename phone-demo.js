@@ -19,7 +19,7 @@
       rows: [['Breaking news', '2 new stories', 'info'], ['World events', '1 flagged', 'wait'], ['X chatter', 'Trending now', 'info'], ['Odds', 'Polymarket', 'info']], chips: ['Open feed', 'Mute'] },
     gawd: { name: 'Gawd', glyph: '\u25B6', c: '#ffd700', desc: 'Give your AI/SI agent an idea, and Gawd builds the film or ad, from script and shots to the final cut. Coming February 2027.',
       list: [
-        ['PSN clip', '\u2702', '#ffd700', 'Pulls your GTA clips from PlayStation Network and gets them ready to post.']
+        ['CLIPPA', '\u2702', '#ffd700', 'Pulls your GTA clips from PlayStation Network and gets them ready to post.']
       ] },
     autoagent: { name: 'AutoAgent', glyph: '\u263E', c: '#ffd700', desc: 'Checks your whole setup every night.',
       rows: [['Schedule', 'Every night', 'info'], ['Last check', 'Completed', 'ok'], ['Flagged', 'Nothing needs you', 'ok']], chips: ['Run now', 'History'] },
