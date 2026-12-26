@@ -1,6 +1,6 @@
 {
   "phase": "Panic",
-  "score": 34,
+  "score": 32,
   "ladder": [
     "Anger",
     "Depression",
@@ -17,12 +17,8 @@
     "Euphoria"
   ],
   "position_index": 3,
-  "updated_at": "2026-12-25T21:02:12.333563-05:00",
+  "updated_at": "2026-12-26T03:58:36.364731-05:00",
   "sparkline": [
-    {
-      "date": "2026-11-26",
-      "score": 34
-    },
     {
       "date": "2026-11-27",
       "score": 35
@@ -137,7 +133,11 @@
     },
     {
       "date": "2026-12-25",
-      "score": 34
+      "score": 32
+    },
+    {
+      "date": "2026-12-26",
+      "score": 32
     }
   ]
 }
