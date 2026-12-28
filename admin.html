@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOS Management Portal | Bentayga Empire</title>
+<meta name="description" content="Admin Management Portal for JOS accounts and product updates.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20261228-unslop">
+</head>
+<body class="portal-body admin-body">
+<div class="noise"></div>
+
+<div class="admin-shell" id="admin-shell">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="side-top">
+      <a class="side-wordmark" href="admin.html">
+        <img src="assets/logo.jpg" alt="">
+        <span>JOS Admin</span>
+      </a>
+      <button class="side-toggle" type="button" id="sidebar-toggle" aria-label="Collapse sidebar">&lt;&lt;</button>
+    </div>
+
+    <nav class="side-nav" aria-label="Portal">
+      <button type="button" class="side-link on" data-view="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+        <span>Overview</span>
+      </button>
+
+      <div class="side-group" data-group="customers">
+        <button type="button" class="side-group-toggle" aria-expanded="true">
+          <span>Customers</span>
+          <i class="chev" aria-hidden="true">v</i>
+        </button>
+        <div class="side-tree">
+          <button type="button" class="side-filter" data-view="customers" data-filter="all"><span>All Customers</span><b id="count-all">0</b></button>
+          <button type="button" class="side-filter" data-view="customers" data-filter="optin"><span>Marketing Opt-In</span><b id="count-optin">0</b></button>
+          <button type="button" class="side-filter" data-view="customers" data-filter="admins"><span>Admins</span><b id="count-admins">0</b></button>
+        </div>
+      </div>
+
+      <div class="side-group" data-group="updates">
+        <button type="button" class="side-group-toggle" aria-expanded="true">
+          <span>Updates</span>
+          <i class="chev" aria-hidden="true">v</i>
+        </button>
+        <div class="side-tree">
+          <button type="button" class="side-filter" data-view="updates" data-update-filter="published"><span>Published Updates</span><b id="count-published">0</b></button>
+          <button type="button" class="side-filter" data-view="updates" data-update-filter="drafts"><span>Drafts</span><b id="count-drafts">0</b></button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="side-actions">
+      <button type="button" class="side-action" data-view="customers">
+        <span class="tile tile-charcoal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2 .3 3.6 1.6 4.2 4.4"/></svg></span>
+        <span>Customers</span>
+      </button>
+      <button type="button" class="side-action" data-view="updates">
+        <span class="tile tile-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H8l-3 3V5z"/></svg></span>
+        <span>Updates</span>
+      </button>
+      <button type="button" class="side-action" id="side-export">
+        <span class="tile tile-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg></span>
+        <span>Marketing Export</span>
+      </button>
+      <a class="side-action" href="index.html">
+        <span class="tile tile-emerald" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M7 10.5V19h10v-8.5"/></svg></span>
+        <span>Back to josphone.com</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <button class="side-toggle mobile-only login-drawer" type="button" id="sidebar-open-login" aria-label="Open sidebar">&lt;&lt;</button>
+    <div class="setup-notice" id="setup-notice" hidden>
+      <b>Account service is not configured yet.</b>
+      <p>Add the Supabase project URL and anon key in <code>supabase-config.js</code>, then reload this page.</p>
+    </div>
+    <div class="preview-notice" id="preview-notice" hidden>
+      <b>Layout preview.</b>
+      <p>This is the dashboard shell with empty live data. Sign in as an admin to load customers and updates.</p>
+    </div>
+    <p class="portal-status" id="admin-status" role="status" aria-live="polite">Loading portal...</p>
+
+    <section class="auth-card" id="admin-login" hidden>
+      <p class="card-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Admin access</p>
+      <h1>Sign in to the portal</h1>
+      <p class="portal-lead">Use an admin account to view customers and publish JOS updates.</p>
+      <form class="auth-form" id="admin-signin-form" novalidate>
+        <label for="admin-email">Email</label>
+        <input id="admin-email" name="email" type="email" inputmode="email" autocomplete="username" required placeholder="Admin email">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Password">
+        <button class="btn gold portal-btn" type="submit">Sign in to portal</button>
+        <p class="form-msg" id="admin-signin-msg" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <section class="denied-card" id="admin-denied" hidden>
+      <h1>Access denied</h1>
+      <p>This portal is only for JOS admins. Your account is signed in, but it does not have admin access.</p>
+      <div class="denied-actions">
+        <a class="btn gold" href="account.html">Go to your JOS account</a>
+        <button class="btn ghost" type="button" id="denied-signout">Sign out</button>
+      </div>
+    </section>
+
+    <section id="admin-app" hidden>
+      <header class="work-bar">
+        <button class="side-toggle mobile-only" type="button" id="sidebar-open" aria-label="Open sidebar">&lt;&lt;</button>
+        <p class="crumbs">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg> JOS Admin</span>
+          <i>&gt;</i>
+          <span id="crumb-page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg> Overview</span>
+        </p>
+        <div class="work-bar-end">
+          <p id="admin-who"></p>
+          <button class="btn ghost compact-btn" type="button" id="admin-signout">Sign out</button>
+        </div>
+      </header>
+
+      <div class="work-head">
+        <h1 id="work-title">Overview</h1>
+        <p id="work-sub">Signup totals, marketing reach, and the latest JOS updates.</p>
+      </div>
+
+      <div class="kpi-row" id="view-overview">
+        <article class="kpi-card kpi-primary">
+          <div class="kpi-top">
+            <p class="kpi-label"><span class="kpi-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/></svg></span> Signups</p>
+            <span class="kpi-pill" id="kpi-signup-pill">0 this week</span>
+          </div>
+          <b class="kpi-num" id="stat-total">0</b>
+          <p class="kpi-sub">Total Signups</p>
+          <div class="dot-chart" id="signup-spark" aria-hidden="true"></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <p class="kpi-label"><span class="kpi-ico emerald" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></svg></span> Marketing</p>
+            <span class="kpi-pill" id="kpi-optin-pill">0%</span>
+          </div>
+          <b class="kpi-num" id="stat-optin">0</b>
+          <p class="kpi-sub">Marketing Opt-Ins</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <p class="kpi-label"><span class="kpi-ico blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H8l-3 3V5z"/></svg></span> Updates</p>
+            <span class="kpi-pill" id="kpi-updates-pill">Live</span>
+          </div>
+          <b class="kpi-num" id="stat-updates">0</b>
+          <p class="kpi-sub">Live Updates</p>
+        </article>
+      </div>
+
+      <section class="work-section" id="view-customers" hidden>
+        <div class="section-bar">
+          <h2>Customers</h2>
+          <span class="section-div" aria-hidden="true">|</span>
+          <div class="pill-tabs" role="tablist" aria-label="Customer views">
+            <button type="button" class="pill-tab on" data-customer-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Cards</button>
+            <button type="button" class="pill-tab" data-customer-view="table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Table</button>
+          </div>
+          <button class="btn gold compact-btn" type="button" id="export-csv">Export CSV</button>
+        </div>
+
+        <div class="group-shell">
+          <div class="group-head">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/></svg> Signed-up customers</p>
+            <span class="count-pill" id="customers-count-pill">0</span>
+          </div>
+          <div class="admin-filters">
+            <label class="sr-only" for="customer-search">Search customers</label>
+            <input id="customer-search" type="search" placeholder="Search email or name">
+            <label class="sr-only" for="customer-filter">Filter customers</label>
+            <select id="customer-filter">
+              <option value="all">All customers</option>
+              <option value="optin">Marketing opt-in</option>
+              <option value="optout">Marketing opt-out</option>
+              <option value="admins">Admins</option>
+            </select>
+          </div>
+          <p class="portal-status" id="customers-status" role="status" aria-live="polite">Loading customers...</p>
+          <div class="inner-grid" id="customers-cards"></div>
+          <div class="table-wrap" id="customers-table-wrap" hidden>
+            <table class="admin-table" id="customers-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Name or handle</th>
+                  <th>Signup date</th>
+                  <th>Marketing opt-in</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="customers-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section" id="view-updates" hidden>
+        <div class="section-bar">
+          <h2>Updates</h2>
+          <span class="section-div" aria-hidden="true">|</span>
+          <div class="pill-tabs" role="tablist" aria-label="Update views">
+            <button type="button" class="pill-tab on" data-update-filter="all">All</button>
+            <button type="button" class="pill-tab" data-update-filter="published">Published</button>
+            <button type="button" class="pill-tab" data-update-filter="drafts">Drafts</button>
+          </div>
+        </div>
+
+        <div class="group-shell">
+          <div class="group-head">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Compose update</p>
+          </div>
+          <form class="auth-form update-form" id="update-form" novalidate>
+            <input type="hidden" id="update-id" value="">
+            <label for="update-title">Title</label>
+            <input id="update-title" type="text" maxlength="140" required placeholder="Update title">
+            <label for="update-category">Category</label>
+            <select id="update-category">
+              <option>General</option>
+              <option>Launch</option>
+              <option>Product</option>
+              <option>Early access</option>
+            </select>
+            <label for="update-body">Body</label>
+            <textarea id="update-body" rows="5" required placeholder="Write the announcement"></textarea>
+            <label class="check-row" for="update-published">
+              <input id="update-published" type="checkbox" checked>
+              <span>Publish now so signed-up users can read it.</span>
+            </label>
+            <div class="update-actions">
+              <button class="btn gold portal-btn" type="submit" id="update-submit">Publish update</button>
+              <button class="btn ghost portal-btn" type="button" id="update-cancel" hidden>Cancel edit</button>
+            </div>
+            <p class="form-msg" id="update-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <div class="group-shell">
+          <div class="group-head">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H8l-3 3V5z"/></svg> Product updates</p>
+            <span class="count-pill" id="updates-count-pill">0</span>
+          </div>
+          <p class="portal-status" id="admin-updates-status" role="status" aria-live="polite">Loading updates...</p>
+          <div class="inner-grid" id="admin-updates-list"></div>
+        </div>
+      </section>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="jos-supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

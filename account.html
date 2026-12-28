@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOS Account | Bentayga Empire</title>
+<meta name="description" content="Create your JOS account or sign in. This login becomes your JOS Phone sign-in.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="JOS Account | Bentayga Empire">
+<meta property="og:description" content="Create your JOS account or sign in. This login becomes your JOS Phone sign-in.">
+<meta property="og:image" content="https://josphone.com/assets/og.png">
+<meta property="og:url" content="https://josphone.com/account.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css?v=20261228-unslop">
+</head>
+<body class="portal-body account-body">
+<div class="noise"></div>
+<nav>
+  <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="Bentayga Empire logo">BENTAYGA<span>EMPIRE</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="index.html#phone">Demo</a>
+    <a href="index.html#empire">Early access</a>
+    <a href="account.html">Account</a>
+  </div>
+  <a class="nav-signin" href="account.html">Account</a>
+</nav>
+
+<main class="portal account-portal">
+  <div class="account-shell">
+    <header class="work-bar">
+      <p class="crumbs">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M7 10.5V19h10v-8.5"/></svg> JOS Phone</span>
+        <i>&gt;</i>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"/></svg> Account</span>
+      </p>
+    </header>
+
+    <div class="work-head">
+      <h1 class="portal-title" id="account-heading">Your JOS account</h1>
+      <p class="portal-lead" id="account-lead">Create an account or sign in. This login becomes your JOS Phone sign-in.</p>
+    </div>
+
+    <div class="setup-notice" id="setup-notice" hidden>
+      <b>Account service is not configured yet.</b>
+      <p>Add the Supabase project URL and anon key in <code>supabase-config.js</code>, then reload this page. The rest of josphone.com still works.</p>
+    </div>
+    <div class="preview-notice" id="preview-notice" hidden>
+      <b>Layout preview.</b>
+      <p>This is the signed-in account layout. Sign in to load your real details and updates.</p>
+    </div>
+
+    <p class="portal-status" id="account-status" role="status" aria-live="polite">Loading account...</p>
+
+    <section class="auth-card" id="auth-panel" hidden>
+      <div class="pill-tabs auth-pill-tabs" role="tablist" aria-label="Account access">
+        <button type="button" class="pill-tab on" id="tab-signup" role="tab" aria-selected="true" aria-controls="signup-form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"/><path d="M19 8v4M17 10h4"/></svg>
+          Sign up
+        </button>
+        <button type="button" class="pill-tab" id="tab-signin" role="tab" aria-selected="false" aria-controls="signin-form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7V5h9v14h-9v-2"/><path d="M4 12h11"/><path d="M12 8l4 4-4 4"/></svg>
+          Sign in
+        </button>
+      </div>
+
+      <form class="auth-form" id="signup-form" novalidate>
+        <label for="signup-name">Name or handle <span>(optional)</span></label>
+        <input id="signup-name" name="display_name" type="text" autocomplete="nickname" maxlength="80" placeholder="How we should greet you">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="signup-password">Password</label>
+        <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+        <label for="signup-password-confirm">Confirm password</label>
+        <input id="signup-password-confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat your password">
+        <label class="check-row" for="signup-marketing">
+          <input id="signup-marketing" name="marketing_opt_in" type="checkbox" checked>
+          <span>Send me JOS launch news and early access updates.</span>
+        </label>
+        <button class="btn gold portal-btn" type="submit">Create account</button>
+        <p class="form-msg" id="signup-msg" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <form class="auth-form" id="signin-form" novalidate hidden>
+        <label for="signin-email">Email</label>
+        <input id="signin-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="signin-password">Password</label>
+        <input id="signin-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="btn gold portal-btn" type="submit">Sign in</button>
+        <p class="form-msg" id="signin-msg" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <section class="account-view" id="account-panel" hidden>
+      <div class="account-banner">
+        <span class="status-pill gold">EARLY ACCESS</span>
+        <span class="status-pill emerald" id="account-role-pill">USER</span>
+        <p>This account will be your JOS Phone sign-in. Keep this email and password for launch.</p>
+      </div>
+
+      <div class="account-grid">
+        <article class="group-shell account-card">
+          <div class="group-head">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"/></svg> Account details</p>
+            <span class="status-pill emerald" id="detail-optin-pill">OPTED IN</span>
+          </div>
+          <dl class="detail-list">
+            <div><dt>Email</dt><dd id="detail-email"></dd></div>
+            <div><dt>Name or handle</dt><dd id="detail-name"></dd></div>
+            <div><dt>Signed up</dt><dd id="detail-created"></dd></div>
+            <div><dt>Early access</dt><dd id="detail-status">On the list</dd></div>
+          </dl>
+
+          <form class="auth-form compact" id="profile-form" novalidate>
+            <label for="profile-name">Name or handle</label>
+            <input id="profile-name" name="display_name" type="text" maxlength="80" autocomplete="nickname">
+            <label class="check-row" for="profile-marketing">
+              <input id="profile-marketing" name="marketing_opt_in" type="checkbox">
+              <span>Keep me on the JOS marketing list.</span>
+            </label>
+            <button class="btn ghost portal-btn" type="submit">Save details</button>
+            <p class="form-msg" id="profile-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+          <button class="btn ghost portal-btn" type="button" id="signout-btn">Sign out</button>
+        </article>
+
+        <article class="group-shell account-card">
+          <div class="group-head">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H8l-3 3V5z"/></svg> Latest JOS Updates</p>
+            <span class="count-pill" id="updates-count-pill">0</span>
+          </div>
+          <p class="portal-status" id="updates-status" role="status" aria-live="polite">Loading updates...</p>
+          <div class="inner-grid" id="updates-list"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p class="foot-copy">© 2026 Bentayga Empire LLC <span class="foot-risk">High risk. Not financial advice.</span></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="jos-supabase.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
