@@ -306,3 +306,80 @@ footer{text-align:center;padding:2rem;opacity:.5;font-size:.8rem;border-top:1px 
 @media(max-width:380px){.hero .si-note{font-size:.8rem;margin-top:.4rem}}
 footer .foot-risk{display:inline-block;margin-left:.6rem;opacity:.8}
 @media(max-width:480px){footer .foot-risk{display:block;margin:.35rem 0 0}}
+
+/* Account and admin portal */
+.nav-signin{display:none;margin-left:1rem;text-decoration:none;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);padding:.4rem .7rem;white-space:nowrap}
+.nav-signin:hover{background:rgba(255,215,0,.1)}
+@media(max-width:860px){.nav-signin{display:inline-block}}
+.early-account{margin-top:1.2rem;font-size:.92rem;opacity:.82;max-width:36rem;margin-left:auto;margin-right:auto}
+.early-account a{color:var(--gold)}
+.portal-body{min-height:100vh;display:flex;flex-direction:column}
+.portal{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:2.4rem 5vw 4rem}
+.portal-kicker{font-family:ui-monospace,monospace;color:var(--grn);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin-bottom:.5rem}
+.portal-title{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;color:var(--gold);font-weight:900;max-width:18em}
+.portal-lead{margin:.7rem 0 1.4rem;opacity:.82;max-width:40rem}
+.portal-status{opacity:.75;margin:.4rem 0 1rem}
+.setup-notice,.denied-card,.auth-card,.account-card,.admin-card{background:linear-gradient(160deg,#111,#0a0a0a);border:1px solid #232323;border-radius:4px;padding:1.4rem 1.3rem}
+.setup-notice{border-color:var(--gold);margin-bottom:1.2rem}
+.setup-notice b{color:var(--gold);display:block;margin-bottom:.4rem}
+.setup-notice p,.denied-card p{opacity:.85}
+.setup-notice code{color:var(--grn)}
+.auth-card,.denied-card{max-width:28rem;margin-left:auto;margin-right:auto}
+.auth-card h2,.denied-card h2,.account-card h2,.admin-card h2{color:var(--gold);font-size:1.25rem;margin-bottom:.9rem}
+.auth-tabs{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.auth-tab{flex:1;cursor:pointer;font:inherit;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;padding:.7rem .6rem;border:1px solid #333;background:#0a0a0a;color:var(--tx)}
+.auth-tab.on{border-color:var(--gold);color:#000;background:var(--gold)}
+.auth-form{display:flex;flex-direction:column;gap:.45rem}
+.auth-form.compact{margin:1.1rem 0}
+.auth-form label{font-size:.82rem;letter-spacing:.04em;opacity:.85;margin-top:.35rem}
+.auth-form label span{opacity:.65}
+.auth-form input[type=text],.auth-form input[type=email],.auth-form input[type=password],.auth-form input[type=search],.auth-form textarea,.auth-form select,.admin-filters input,.admin-filters select{width:100%;background:#0a0a0a;color:var(--tx);border:2px solid #333;border-radius:4px;padding:.8rem .9rem;font:inherit}
+.auth-form textarea{resize:vertical;min-height:7rem}
+.auth-form input:focus,.auth-form textarea:focus,.auth-form select:focus,.admin-filters input:focus,.admin-filters select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 20px rgba(255,215,0,.2)}
+.check-row{display:flex;gap:.7rem;align-items:flex-start;margin:.7rem 0 .4rem;cursor:pointer}
+.check-row input{margin-top:.3rem;accent-color:var(--gold)}
+.portal-btn,.admin-card .btn,.denied-actions .btn,.admin-toolbar .btn,.update-actions .btn{cursor:pointer;font-family:inherit;margin-top:.7rem}
+.portal-btn{width:100%;text-align:center}
+.auth-form input:disabled,.auth-form button:disabled,.auth-form textarea:disabled,.auth-form select:disabled{opacity:.65;cursor:not-allowed}
+.form-msg{font-size:.95rem;font-weight:700;margin-top:.4rem}
+.form-msg.ok{color:var(--grn)}
+.form-msg.err{color:#ff6b6b}
+.account-banner{border:1px solid var(--gold);padding:1rem 1.1rem;margin-bottom:1.2rem;background:rgba(255,215,0,.06)}
+.account-banner p{margin-top:.55rem;opacity:.9}
+.account-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem}
+.detail-list{display:grid;gap:.7rem;margin-bottom:.4rem}
+.detail-list div{display:grid;gap:.15rem;padding-bottom:.55rem;border-bottom:1px solid #1c1c1c}
+.detail-list dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.detail-list dd{font-weight:700}
+.account-card .btn.ghost{width:100%;text-align:center}
+.update-list{display:grid;gap:.9rem}
+.update-item{border:1px solid #232323;padding:1rem;background:#0b0b0b}
+.update-item.unpublished{opacity:.72;border-style:dashed}
+.update-item h3{color:var(--gold);font-size:1.05rem;margin:.2rem 0 .4rem}
+.update-item p{opacity:.86}
+.update-meta{font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.04em;color:var(--grn);opacity:.9!important}
+.update-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.update-actions .btn{margin-top:.8rem}
+.denied-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.admin-portal{max-width:1180px}
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.admin-toolbar .btn{margin-top:0}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.2rem}
+.stat-card{background:#0d0d0d;border:1px solid #232323;padding:1rem}
+.stat-card small{display:block;opacity:.65;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.stat-card b{display:block;margin-top:.3rem;font-size:1.6rem;color:var(--gold)}
+.admin-card{margin-bottom:1.2rem}
+.admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem}
+.admin-card-head h2{margin:0}
+.admin-card-head .btn{margin-top:0;cursor:pointer;font-family:inherit}
+.admin-filters{display:grid;grid-template-columns:1fr 14rem;gap:.7rem;margin-bottom:.8rem}
+.table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:640px}
+.admin-table th,.admin-table td{text-align:left;padding:.7rem .55rem;border-bottom:1px solid #222;font-size:.92rem}
+.admin-table th{color:var(--gold);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.update-form{max-width:40rem;margin-bottom:1.2rem}
+@media(max-width:860px){
+  .portal{padding:1.6rem 6vw 3rem}
+  .account-grid,.admin-stats,.admin-filters{grid-template-columns:1fr}
+  .admin-toolbar{align-items:flex-start;flex-direction:column}
+}

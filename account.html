@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOS Account | Bentayga Empire</title>
+<meta name="description" content="Create your JOS account or sign in. This login becomes your JOS Phone sign-in.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="JOS Account | Bentayga Empire">
+<meta property="og:description" content="Create your JOS account or sign in. This login becomes your JOS Phone sign-in.">
+<meta property="og:image" content="https://josphone.com/assets/og.png">
+<meta property="og:url" content="https://josphone.com/account.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css?v=20261228-accounts">
+</head>
+<body class="portal-body">
+<div class="noise"></div>
+<nav>
+  <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="Bentayga Empire logo">BENTAYGA<span>EMPIRE</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="index.html#phone">Demo</a>
+    <a href="index.html#empire">Early access</a>
+    <a href="account.html">Account</a>
+  </div>
+  <a class="nav-signin" href="account.html">Account</a>
+</nav>
+
+<main class="portal">
+  <p class="portal-kicker">JOS Phone</p>
+  <h1 class="portal-title" id="account-heading">Your JOS account</h1>
+  <p class="portal-lead" id="account-lead">Create an account or sign in. This login becomes your JOS Phone sign-in.</p>
+
+  <div class="setup-notice" id="setup-notice" hidden>
+    <b>Account service is not configured yet.</b>
+    <p>Add the Supabase project URL and anon key in <code>supabase-config.js</code>, then reload this page. The rest of josphone.com still works.</p>
+  </div>
+
+  <p class="portal-status" id="account-status" role="status" aria-live="polite">Loading account...</p>
+
+  <section class="auth-card" id="auth-panel" hidden>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button type="button" class="auth-tab on" id="tab-signup" role="tab" aria-selected="true" aria-controls="signup-form">Sign up</button>
+      <button type="button" class="auth-tab" id="tab-signin" role="tab" aria-selected="false" aria-controls="signin-form">Sign in</button>
+    </div>
+
+    <form class="auth-form" id="signup-form" novalidate>
+      <label for="signup-name">Name or handle <span>(optional)</span></label>
+      <input id="signup-name" name="display_name" type="text" autocomplete="nickname" maxlength="80" placeholder="How we should greet you">
+
+      <label for="signup-email">Email</label>
+      <input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+
+      <label for="signup-password">Password</label>
+      <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+
+      <label for="signup-password-confirm">Confirm password</label>
+      <input id="signup-password-confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat your password">
+
+      <label class="check-row" for="signup-marketing">
+        <input id="signup-marketing" name="marketing_opt_in" type="checkbox" checked>
+        <span>Send me JOS launch news and early access updates.</span>
+      </label>
+
+      <button class="btn gold portal-btn" type="submit">Create account</button>
+      <p class="form-msg" id="signup-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+
+    <form class="auth-form" id="signin-form" novalidate hidden>
+      <label for="signin-email">Email</label>
+      <input id="signin-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+
+      <label for="signin-password">Password</label>
+      <input id="signin-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+
+      <button class="btn gold portal-btn" type="submit">Sign in</button>
+      <p class="form-msg" id="signin-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+
+  <section class="account-view" id="account-panel" hidden>
+    <div class="account-banner">
+      <b class="pill g">EARLY ACCESS</b>
+      <p>This account will be your JOS Phone sign-in. Keep this email and password for launch.</p>
+    </div>
+
+    <div class="account-grid">
+      <article class="card account-card">
+        <h2>Account details</h2>
+        <dl class="detail-list">
+          <div><dt>Email</dt><dd id="detail-email"></dd></div>
+          <div><dt>Name or handle</dt><dd id="detail-name"></dd></div>
+          <div><dt>Signed up</dt><dd id="detail-created"></dd></div>
+          <div><dt>Early access</dt><dd id="detail-status">On the list</dd></div>
+        </dl>
+
+        <form class="auth-form compact" id="profile-form" novalidate>
+          <label for="profile-name">Name or handle</label>
+          <input id="profile-name" name="display_name" type="text" maxlength="80" autocomplete="nickname">
+
+          <label class="check-row" for="profile-marketing">
+            <input id="profile-marketing" name="marketing_opt_in" type="checkbox">
+            <span>Keep me on the JOS marketing list.</span>
+          </label>
+
+          <button class="btn ghost portal-btn" type="submit">Save details</button>
+          <p class="form-msg" id="profile-msg" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <button class="btn ghost portal-btn" type="button" id="signout-btn">Sign out</button>
+      </article>
+
+      <article class="card account-card">
+        <h2>Updates from the team</h2>
+        <p class="portal-status" id="updates-status" role="status" aria-live="polite">Loading updates...</p>
+        <div class="update-list" id="updates-list"></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-copy">© 2026 Bentayga Empire LLC <span class="foot-risk">High risk. Not financial advice.</span></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="jos-supabase.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

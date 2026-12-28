@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOS Management Portal | Bentayga Empire</title>
+<meta name="description" content="Admin Management Portal for JOS accounts and product updates.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20261228-accounts">
+</head>
+<body class="portal-body admin-body">
+<div class="noise"></div>
+<nav>
+  <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="Bentayga Empire logo">BENTAYGA<span>EMPIRE</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="account.html">Account</a>
+    <a href="admin.html">Portal</a>
+  </div>
+  <a class="nav-signin" href="admin.html">Portal</a>
+</nav>
+
+<main class="portal admin-portal">
+  <p class="portal-kicker">Admin</p>
+  <h1 class="portal-title">Management Portal</h1>
+  <p class="portal-lead">Sign in with an admin account to view customers and publish JOS updates.</p>
+
+  <div class="setup-notice" id="setup-notice" hidden>
+    <b>Account service is not configured yet.</b>
+    <p>Add the Supabase project URL and anon key in <code>supabase-config.js</code>, then reload this page.</p>
+  </div>
+
+  <p class="portal-status" id="admin-status" role="status" aria-live="polite">Loading portal...</p>
+
+  <section class="auth-card" id="admin-login" hidden>
+    <h2>Admin sign in</h2>
+    <form class="auth-form" id="admin-signin-form" novalidate>
+      <label for="admin-email">Email</label>
+      <input id="admin-email" name="email" type="email" inputmode="email" autocomplete="username" required placeholder="Admin email">
+
+      <label for="admin-password">Password</label>
+      <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Password">
+
+      <button class="btn gold portal-btn" type="submit">Sign in to portal</button>
+      <p class="form-msg" id="admin-signin-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+
+  <section class="denied-card" id="admin-denied" hidden>
+    <h2>Access denied</h2>
+    <p>This portal is only for JOS admins. Your account is signed in, but it does not have admin access.</p>
+    <div class="denied-actions">
+      <a class="btn gold" href="account.html">Go to your JOS account</a>
+      <button class="btn ghost" type="button" id="denied-signout">Sign out</button>
+    </div>
+  </section>
+
+  <section id="admin-app" hidden>
+    <div class="admin-toolbar">
+      <p id="admin-who"></p>
+      <button class="btn ghost" type="button" id="admin-signout">Sign out</button>
+    </div>
+
+    <div class="admin-stats">
+      <article class="stat-card"><small>Total signups</small><b id="stat-total">0</b></article>
+      <article class="stat-card"><small>Marketing opt-in</small><b id="stat-optin">0</b></article>
+      <article class="stat-card"><small>Published updates</small><b id="stat-updates">0</b></article>
+    </div>
+
+    <section class="card admin-card">
+      <div class="admin-card-head">
+        <h2>Signed-up customers</h2>
+        <button class="btn gold" type="button" id="export-csv">Export CSV</button>
+      </div>
+      <div class="admin-filters">
+        <label class="sr-only" for="customer-search">Search customers</label>
+        <input id="customer-search" type="search" placeholder="Search email or name">
+        <label class="sr-only" for="customer-filter">Filter by marketing opt-in</label>
+        <select id="customer-filter">
+          <option value="all">All customers</option>
+          <option value="optin">Marketing opt-in</option>
+          <option value="optout">Marketing opt-out</option>
+        </select>
+      </div>
+      <p class="portal-status" id="customers-status" role="status" aria-live="polite">Loading customers...</p>
+      <div class="table-wrap">
+        <table class="admin-table" id="customers-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name or handle</th>
+              <th>Signup date</th>
+              <th>Marketing opt-in</th>
+            </tr>
+          </thead>
+          <tbody id="customers-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card admin-card">
+      <div class="admin-card-head">
+        <h2>Product updates</h2>
+      </div>
+      <form class="auth-form update-form" id="update-form" novalidate>
+        <input type="hidden" id="update-id" value="">
+        <label for="update-title">Title</label>
+        <input id="update-title" type="text" maxlength="140" required placeholder="Update title">
+
+        <label for="update-category">Category</label>
+        <select id="update-category">
+          <option>General</option>
+          <option>Launch</option>
+          <option>Product</option>
+          <option>Early access</option>
+        </select>
+
+        <label for="update-body">Body</label>
+        <textarea id="update-body" rows="5" required placeholder="Write the announcement"></textarea>
+
+        <label class="check-row" for="update-published">
+          <input id="update-published" type="checkbox" checked>
+          <span>Publish now so signed-up users can read it.</span>
+        </label>
+
+        <div class="update-actions">
+          <button class="btn gold portal-btn" type="submit" id="update-submit">Publish update</button>
+          <button class="btn ghost portal-btn" type="button" id="update-cancel" hidden>Cancel edit</button>
+        </div>
+        <p class="form-msg" id="update-msg" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <p class="portal-status" id="admin-updates-status" role="status" aria-live="polite">Loading updates...</p>
+      <div class="update-list" id="admin-updates-list"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-copy">© 2026 Bentayga Empire LLC <span class="foot-risk">High risk. Not financial advice.</span></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="jos-supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
