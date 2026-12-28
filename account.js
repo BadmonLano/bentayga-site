@@ -4,6 +4,7 @@
   var Jos = window.JosSupabase;
   var statusEl = document.getElementById('account-status');
   var setupNotice = document.getElementById('setup-notice');
+  var previewNotice = document.getElementById('preview-notice');
   var authPanel = document.getElementById('auth-panel');
   var accountPanel = document.getElementById('account-panel');
   var heading = document.getElementById('account-heading');
@@ -21,11 +22,16 @@
   var updatesList = document.getElementById('updates-list');
   var currentProfile = null;
   var busy = false;
+  var previewMode = /(?:\?|&)preview=1(?:&|$)/.test(location.search);
 
   function setStatus(text) {
     if (!statusEl) return;
     statusEl.hidden = !text;
     statusEl.textContent = text || '';
+  }
+
+  function svgIcon(path) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
   }
 
   function showAuth(which) {
@@ -53,12 +59,16 @@
     currentProfile = profile;
     var email = (profile && profile.email) || (user && user.email) || '';
     var name = (profile && profile.display_name) || '';
+    var optedIn = !profile || profile.marketing_opt_in !== false;
     document.getElementById('detail-email').textContent = email || 'Not set';
     document.getElementById('detail-name').textContent = name || 'Not set';
     document.getElementById('detail-created').textContent = Jos.formatDate(profile && profile.created_at) || 'Just now';
     document.getElementById('detail-status').textContent = 'On the early access list';
     document.getElementById('profile-name').value = name;
-    document.getElementById('profile-marketing').checked = !profile || profile.marketing_opt_in !== false;
+    document.getElementById('profile-marketing').checked = optedIn;
+    document.getElementById('detail-optin-pill').textContent = optedIn ? 'OPTED IN' : 'OPTED OUT';
+    document.getElementById('detail-optin-pill').className = 'status-pill ' + (optedIn ? 'emerald' : 'muted');
+    document.getElementById('account-role-pill').textContent = profile && profile.role === 'admin' ? 'ADMIN' : 'USER';
     heading.textContent = name ? 'Welcome, ' + name : 'Your JOS account';
     lead.textContent = 'You are signed in. This account will be your JOS Phone sign-in.';
     authPanel.hidden = true;
@@ -68,25 +78,39 @@
 
   function renderUpdates(rows) {
     updatesList.innerHTML = '';
+    document.getElementById('updates-count-pill').textContent = String((rows && rows.length) || 0);
     if (!rows || !rows.length) {
       updatesStatus.hidden = false;
-      updatesStatus.textContent = 'No updates yet. Check back soon.';
+      updatesStatus.textContent = previewMode ? 'No live updates in this layout preview.' : 'No updates yet. Check back soon.';
       return;
     }
     updatesStatus.hidden = true;
     rows.forEach(function (row) {
       var item = document.createElement('article');
-      item.className = 'update-item';
-      var meta = document.createElement('p');
-      meta.className = 'update-meta';
-      meta.textContent = (row.category || 'General') + ' · ' + Jos.formatDate(row.created_at);
+      item.className = 'inner-card';
+      var top = document.createElement('div');
+      top.className = 'inner-card-top';
+      var kicker = document.createElement('span');
+      kicker.className = 'inner-kicker';
+      kicker.innerHTML = svgIcon('<path d="M5 5h14v11H8l-3 3V5z"/>') + (row.category || 'General');
+      var pill = document.createElement('span');
+      pill.className = 'status-pill emerald';
+      pill.textContent = 'PUBLISHED';
+      top.appendChild(kicker);
+      top.appendChild(pill);
       var title = document.createElement('h3');
       title.textContent = row.title || 'Update';
       var body = document.createElement('p');
       body.textContent = row.body || '';
-      item.appendChild(meta);
+      var foot = document.createElement('div');
+      foot.className = 'inner-card-foot';
+      var stamp = document.createElement('span');
+      stamp.innerHTML = svgIcon('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>') + (Jos.formatDate(row.created_at) || '');
+      foot.appendChild(stamp);
+      item.appendChild(top);
       item.appendChild(title);
       item.appendChild(body);
+      item.appendChild(foot);
       updatesList.appendChild(item);
     });
   }
@@ -154,7 +178,26 @@
     tabSignin.disabled = false;
   }
 
+  function showPreview() {
+    previewNotice.hidden = false;
+    fillAccount({
+      email: 'preview@josphone.com',
+      display_name: 'Preview',
+      role: 'user',
+      marketing_opt_in: true,
+      created_at: new Date().toISOString()
+    }, { email: 'preview@josphone.com' });
+    renderUpdates([]);
+    Array.prototype.forEach.call(profileForm.elements, function (el) { el.disabled = true; });
+    signoutBtn.disabled = true;
+  }
+
   async function boot() {
+    if (previewMode) {
+      if (!Jos.configured()) setupNotice.hidden = false;
+      showPreview();
+      return;
+    }
     if (!Jos.configured() || !Jos.libraryReady()) {
       setupNotice.hidden = false;
       if (!Jos.libraryReady() && Jos.configured()) {
@@ -288,7 +331,7 @@
 
   profileForm.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (busy || !currentProfile) return;
+    if (busy || !currentProfile || previewMode) return;
     var button = profileForm.querySelector('button[type="submit"]');
     var name = Jos.trim(document.getElementById('profile-name').value);
     var marketing = document.getElementById('profile-marketing').checked;
@@ -318,7 +361,7 @@
   });
 
   signoutBtn.addEventListener('click', async function () {
-    if (busy) return;
+    if (busy || previewMode) return;
     busy = true;
     Jos.setBusy(signoutBtn, true, 'Signing out...');
     try {

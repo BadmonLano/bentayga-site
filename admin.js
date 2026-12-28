@@ -4,13 +4,17 @@
   var Jos = window.JosSupabase;
   var statusEl = document.getElementById('admin-status');
   var setupNotice = document.getElementById('setup-notice');
+  var previewNotice = document.getElementById('preview-notice');
   var loginPanel = document.getElementById('admin-login');
   var deniedPanel = document.getElementById('admin-denied');
   var appPanel = document.getElementById('admin-app');
+  var shell = document.getElementById('admin-shell');
   var signinForm = document.getElementById('admin-signin-form');
   var signinMsg = document.getElementById('admin-signin-msg');
   var customersStatus = document.getElementById('customers-status');
   var customersBody = document.getElementById('customers-body');
+  var customersCards = document.getElementById('customers-cards');
+  var customersTableWrap = document.getElementById('customers-table-wrap');
   var searchInput = document.getElementById('customer-search');
   var filterSelect = document.getElementById('customer-filter');
   var exportBtn = document.getElementById('export-csv');
@@ -22,6 +26,14 @@
   var updates = [];
   var busy = false;
   var adminUser = null;
+  var previewMode = /(?:\?|&)preview=1(?:&|$)/.test(location.search);
+  var currentView = 'overview';
+  var customerView = 'cards';
+  var updateFilter = 'all';
+
+  function isPreview() {
+    return previewMode;
+  }
 
   function setStatus(text) {
     statusEl.hidden = !text;
@@ -49,6 +61,15 @@
     setStatus('');
   }
 
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = String(value);
+  }
+
+  function svgIcon(path) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+  }
+
   function filteredCustomers() {
     var q = Jos.trim(searchInput.value).toLowerCase();
     var filter = filterSelect.value;
@@ -58,20 +79,130 @@
       var matchesQuery = !q || email.indexOf(q) !== -1 || name.indexOf(q) !== -1;
       var matchesFilter = filter === 'all' ||
         (filter === 'optin' && row.marketing_opt_in) ||
-        (filter === 'optout' && !row.marketing_opt_in);
+        (filter === 'optout' && !row.marketing_opt_in) ||
+        (filter === 'admins' && row.role === 'admin');
       return matchesQuery && matchesFilter;
     });
+  }
+
+  function filteredUpdates() {
+    return updates.filter(function (row) {
+      if (updateFilter === 'published') return !!row.published;
+      if (updateFilter === 'drafts') return !row.published;
+      return true;
+    });
+  }
+
+  function weekCount() {
+    var cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    return customers.filter(function (row) {
+      var time = new Date(row.created_at).getTime();
+      return !isNaN(time) && time >= cutoff;
+    }).length;
+  }
+
+  function renderSpark() {
+    var chart = document.getElementById('signup-spark');
+    if (!chart) return;
+    chart.innerHTML = '';
+    var days = 14;
+    var buckets = [];
+    var i;
+    for (i = 0; i < days; i += 1) buckets.push(0);
+    customers.forEach(function (row) {
+      var time = new Date(row.created_at).getTime();
+      if (isNaN(time)) return;
+      var age = Math.floor((Date.now() - time) / (24 * 60 * 60 * 1000));
+      if (age >= 0 && age < days) buckets[days - 1 - age] += 1;
+    });
+    var max = Math.max.apply(null, buckets.concat([1]));
+    buckets.forEach(function (count, index) {
+      var col = document.createElement('div');
+      var lit = Math.max(1, Math.round((count / max) * 8));
+      var recent = index >= days - 4;
+      col.className = 'dot-col' + (recent && count ? ' on' : '');
+      for (i = 0; i < 8; i += 1) {
+        var dot = document.createElement('i');
+        if (count && i < lit) dot.className = 'lit';
+        col.appendChild(dot);
+      }
+      if (!count) {
+        col.className = 'dot-col';
+      }
+      chart.appendChild(col);
+    });
+  }
+
+  function renderCounts() {
+    var optin = customers.filter(function (row) { return row.marketing_opt_in; }).length;
+    var admins = customers.filter(function (row) { return row.role === 'admin'; }).length;
+    var published = updates.filter(function (row) { return row.published; }).length;
+    var drafts = updates.length - published;
+    var pct = customers.length ? Math.round((optin / customers.length) * 100) : 0;
+    setText('stat-total', customers.length);
+    setText('stat-optin', optin);
+    setText('stat-updates', published);
+    setText('count-all', customers.length);
+    setText('count-optin', optin);
+    setText('count-admins', admins);
+    setText('count-published', published);
+    setText('count-drafts', drafts);
+    setText('customers-count-pill', filteredCustomers().length);
+    setText('updates-count-pill', filteredUpdates().length);
+    setText('kpi-signup-pill', weekCount() + ' this week');
+    setText('kpi-optin-pill', pct + '%');
+    setText('kpi-updates-pill', published ? 'Live' : 'None live');
+    renderSpark();
+  }
+
+  function customerCard(row) {
+    var card = document.createElement('article');
+    card.className = 'inner-card';
+    var top = document.createElement('div');
+    top.className = 'inner-card-top';
+    var kicker = document.createElement('span');
+    kicker.className = 'inner-kicker';
+    kicker.innerHTML = svgIcon('<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/>') + ' Customer';
+    var pills = document.createElement('div');
+    pills.style.display = 'flex';
+    pills.style.gap = '8px';
+    var role = document.createElement('span');
+    role.className = 'status-pill ' + (row.role === 'admin' ? 'gold' : 'muted');
+    role.textContent = row.role === 'admin' ? 'ADMIN' : 'USER';
+    var opt = document.createElement('span');
+    opt.className = 'status-pill ' + (row.marketing_opt_in ? 'emerald' : 'muted');
+    opt.textContent = row.marketing_opt_in ? 'OPTED IN' : 'OPTED OUT';
+    pills.appendChild(role);
+    pills.appendChild(opt);
+    top.appendChild(kicker);
+    top.appendChild(pills);
+    var title = document.createElement('h3');
+    title.textContent = row.display_name || row.email || 'Customer';
+    var email = document.createElement('p');
+    email.textContent = row.email || '';
+    var foot = document.createElement('div');
+    foot.className = 'inner-card-foot';
+    var stamp = document.createElement('span');
+    stamp.innerHTML = svgIcon('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>') + (Jos.formatDate(row.created_at) || 'Unknown date');
+    foot.appendChild(stamp);
+    card.appendChild(top);
+    card.appendChild(title);
+    card.appendChild(email);
+    card.appendChild(foot);
+    return card;
   }
 
   function renderCustomers() {
     var rows = filteredCustomers();
     customersBody.innerHTML = '';
-    document.getElementById('stat-total').textContent = String(customers.length);
-    document.getElementById('stat-optin').textContent = String(customers.filter(function (row) { return row.marketing_opt_in; }).length);
+    customersCards.innerHTML = '';
+    renderCounts();
+    customersTableWrap.hidden = customerView !== 'table';
+    customersCards.hidden = customerView !== 'cards';
 
     if (!customers.length) {
       customersStatus.hidden = false;
-      customersStatus.textContent = 'No customers have signed up yet.';
+      customersStatus.textContent = isPreview() ? 'No live customer rows in this layout preview.' : 'No customers have signed up yet.';
       return;
     }
     if (!rows.length) {
@@ -82,12 +213,13 @@
     customersStatus.hidden = true;
     rows.forEach(function (row) {
       var tr = document.createElement('tr');
-      [row.email || '', row.display_name || '', Jos.formatDate(row.created_at), row.marketing_opt_in ? 'Yes' : 'No'].forEach(function (value) {
+      [row.email || '', row.display_name || '', Jos.formatDate(row.created_at), row.marketing_opt_in ? 'Yes' : 'No', row.role === 'admin' ? 'Admin' : 'User'].forEach(function (value) {
         var td = document.createElement('td');
         td.textContent = value;
         tr.appendChild(td);
       });
       customersBody.appendChild(tr);
+      customersCards.appendChild(customerCard(row));
     });
   }
 
@@ -102,6 +234,7 @@
     if (!rows.length) {
       customersStatus.hidden = false;
       customersStatus.textContent = 'There are no customers to export.';
+      setView('customers');
       return;
     }
     var lines = ['email,display_name,created_at,marketing_opt_in,signup_source'];
@@ -137,47 +270,67 @@
   }
 
   function renderUpdates() {
+    var rows = filteredUpdates();
     updatesList.innerHTML = '';
-    document.getElementById('stat-updates').textContent = String(updates.filter(function (row) { return row.published; }).length);
+    renderCounts();
     if (!updates.length) {
       updatesStatus.hidden = false;
-      updatesStatus.textContent = 'No updates yet. Publish the first one above.';
+      updatesStatus.textContent = isPreview() ? 'No live updates in this layout preview.' : 'No updates yet. Publish the first one above.';
+      return;
+    }
+    if (!rows.length) {
+      updatesStatus.hidden = false;
+      updatesStatus.textContent = 'No updates match that filter.';
       return;
     }
     updatesStatus.hidden = true;
-    updates.forEach(function (row) {
+    rows.forEach(function (row) {
       var item = document.createElement('article');
-      item.className = 'update-item' + (row.published ? '' : ' unpublished');
-      var meta = document.createElement('p');
-      meta.className = 'update-meta';
-      meta.textContent = (row.published ? 'Published' : 'Unpublished') + ' · ' + (row.category || 'General') + ' · ' + Jos.formatDate(row.created_at);
+      item.className = 'inner-card';
+      var top = document.createElement('div');
+      top.className = 'inner-card-top';
+      var kicker = document.createElement('span');
+      kicker.className = 'inner-kicker';
+      kicker.innerHTML = svgIcon('<path d="M5 5h14v11H8l-3 3V5z"/>') + (row.category || 'General');
+      var pill = document.createElement('span');
+      pill.className = 'status-pill ' + (row.published ? 'emerald' : 'muted');
+      pill.textContent = row.published ? 'PUBLISHED' : 'DRAFT';
+      top.appendChild(kicker);
+      top.appendChild(pill);
       var title = document.createElement('h3');
       title.textContent = row.title || 'Update';
       var body = document.createElement('p');
       body.textContent = row.body || '';
+      var foot = document.createElement('div');
+      foot.className = 'inner-card-foot';
+      var stamp = document.createElement('span');
+      stamp.innerHTML = svgIcon('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>') + (Jos.formatDate(row.created_at) || '');
+      foot.appendChild(stamp);
       var actions = document.createElement('div');
       actions.className = 'update-actions';
       var editBtn = document.createElement('button');
       editBtn.type = 'button';
-      editBtn.className = 'btn ghost';
+      editBtn.className = 'btn ghost compact-btn';
       editBtn.textContent = 'Edit';
       editBtn.addEventListener('click', function () { startEdit(row); });
       var toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
-      toggleBtn.className = 'btn ghost';
+      toggleBtn.className = 'btn ghost compact-btn';
       toggleBtn.textContent = row.published ? 'Unpublish' : 'Publish';
       toggleBtn.addEventListener('click', function () { togglePublish(row, toggleBtn); });
       actions.appendChild(editBtn);
       actions.appendChild(toggleBtn);
-      item.appendChild(meta);
+      item.appendChild(top);
       item.appendChild(title);
       item.appendChild(body);
+      item.appendChild(foot);
       item.appendChild(actions);
       updatesList.appendChild(item);
     });
   }
 
   function startEdit(row) {
+    setView('updates');
     document.getElementById('update-id').value = row.id;
     document.getElementById('update-title').value = row.title || '';
     document.getElementById('update-category').value = row.category || 'General';
@@ -188,6 +341,35 @@
     document.getElementById('update-cancel').hidden = false;
     document.getElementById('update-title').focus();
     Jos.showMessage(updateMsg, '', '');
+  }
+
+  function setView(view) {
+    currentView = view || 'overview';
+    document.getElementById('view-overview').hidden = currentView !== 'overview';
+    document.getElementById('view-customers').hidden = currentView !== 'customers';
+    document.getElementById('view-updates').hidden = currentView !== 'updates';
+    document.getElementById('work-title').textContent = currentView === 'customers' ? 'Customers' : currentView === 'updates' ? 'Updates' : 'Overview';
+    document.getElementById('work-sub').textContent = currentView === 'customers'
+      ? 'Search, filter, and export signed-up JOS accounts.'
+      : currentView === 'updates'
+        ? 'Compose, publish, edit, or unpublish product updates.'
+        : 'Signup totals, marketing reach, and the latest JOS updates.';
+    document.getElementById('crumb-page').innerHTML = currentView === 'customers'
+      ? svgIcon('<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/>') + ' Customers'
+      : currentView === 'updates'
+        ? svgIcon('<path d="M5 5h14v11H8l-3 3V5z"/>') + ' Updates'
+        : svgIcon('<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>') + ' Overview';
+    Array.prototype.forEach.call(document.querySelectorAll('.side-link, .side-filter, .side-action[data-view]'), function (el) {
+      var match = el.getAttribute('data-view') === currentView && !el.getAttribute('data-filter') && !el.getAttribute('data-update-filter');
+      if (el.classList.contains('side-filter')) {
+        match = el.getAttribute('data-view') === currentView && (
+          (el.getAttribute('data-filter') && el.getAttribute('data-filter') === filterSelect.value) ||
+          (el.getAttribute('data-update-filter') && el.getAttribute('data-update-filter') === updateFilter)
+        );
+      }
+      el.classList.toggle('on', !!match);
+    });
+    shell.classList.remove('drawer-open');
   }
 
   async function loadCustomers() {
@@ -201,8 +383,10 @@
     if (result.error) {
       customers = [];
       customersBody.innerHTML = '';
+      customersCards.innerHTML = '';
       customersStatus.hidden = false;
       customersStatus.textContent = Jos.friendlyError(result.error, 'Could not load customers.');
+      renderCounts();
       return;
     }
     customers = result.data || [];
@@ -222,6 +406,7 @@
       updatesList.innerHTML = '';
       updatesStatus.hidden = false;
       updatesStatus.textContent = Jos.friendlyError(result.error, 'Could not load updates.');
+      renderCounts();
       return;
     }
     updates = result.data || [];
@@ -229,7 +414,7 @@
   }
 
   async function togglePublish(row, button) {
-    if (busy) return;
+    if (busy || isPreview()) return;
     busy = true;
     Jos.setBusy(button, true, row.published ? 'Unpublishing...' : 'Publishing...');
     try {
@@ -267,13 +452,32 @@
       return false;
     }
     adminUser = session.user;
-    document.getElementById('admin-who').textContent = 'Signed in as ' + (result.data.email || session.user.email || 'admin');
+    document.getElementById('admin-who').textContent = result.data.email || session.user.email || 'admin';
     showApp();
+    setView('overview');
     await Promise.all([loadCustomers(), loadUpdates()]);
     return true;
   }
 
+  function showPreview() {
+    previewNotice.hidden = false;
+    document.getElementById('admin-who').textContent = 'Layout preview';
+    showApp();
+    customers = [];
+    updates = [];
+    renderCustomers();
+    renderUpdates();
+    setView('overview');
+    Array.prototype.forEach.call(updateForm.elements, function (el) { el.disabled = true; });
+    exportBtn.disabled = true;
+  }
+
   async function boot() {
+    if (isPreview()) {
+      if (!Jos.configured()) setupNotice.hidden = false;
+      showPreview();
+      return;
+    }
     if (!Jos.configured() || !Jos.libraryReady()) {
       setupNotice.hidden = false;
       if (!Jos.libraryReady() && Jos.configured()) {
@@ -332,7 +536,7 @@
 
   updateForm.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (busy || !adminUser) return;
+    if (busy || !adminUser || isPreview()) return;
     var id = document.getElementById('update-id').value;
     var title = Jos.trim(document.getElementById('update-title').value);
     var category = document.getElementById('update-category').value;
@@ -378,8 +582,67 @@
   });
 
   searchInput.addEventListener('input', renderCustomers);
-  filterSelect.addEventListener('change', renderCustomers);
+  filterSelect.addEventListener('change', function () {
+    renderCustomers();
+    setView('customers');
+  });
   exportBtn.addEventListener('click', exportCsv);
+  document.getElementById('side-export').addEventListener('click', exportCsv);
+
+  document.getElementById('sidebar-toggle').addEventListener('click', function () {
+    if (window.matchMedia('(max-width:980px)').matches) shell.classList.remove('drawer-open');
+    else shell.classList.toggle('collapsed');
+  });
+  document.getElementById('sidebar-open').addEventListener('click', function () {
+    shell.classList.add('drawer-open');
+  });
+  document.getElementById('sidebar-open-login').addEventListener('click', function () {
+    shell.classList.add('drawer-open');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.side-group-toggle'), function (btn) {
+    btn.addEventListener('click', function () {
+      var group = btn.parentNode;
+      var open = btn.getAttribute('aria-expanded') !== 'false';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      group.classList.toggle('closed', open);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (el) {
+    el.addEventListener('click', function () {
+      if (el.getAttribute('data-filter')) filterSelect.value = el.getAttribute('data-filter');
+      if (el.getAttribute('data-update-filter')) {
+        updateFilter = el.getAttribute('data-update-filter');
+        Array.prototype.forEach.call(document.querySelectorAll('.pill-tab[data-update-filter]'), function (tab) {
+          tab.classList.toggle('on', tab.getAttribute('data-update-filter') === updateFilter);
+        });
+      }
+      setView(el.getAttribute('data-view'));
+      if (currentView === 'customers') renderCustomers();
+      if (currentView === 'updates') renderUpdates();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-customer-view]'), function (btn) {
+    btn.addEventListener('click', function () {
+      customerView = btn.getAttribute('data-customer-view');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-customer-view]'), function (tab) {
+        tab.classList.toggle('on', tab === btn);
+      });
+      renderCustomers();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pill-tab[data-update-filter]'), function (btn) {
+    btn.addEventListener('click', function () {
+      updateFilter = btn.getAttribute('data-update-filter');
+      Array.prototype.forEach.call(document.querySelectorAll('.pill-tab[data-update-filter]'), function (tab) {
+        tab.classList.toggle('on', tab === btn);
+      });
+      renderUpdates();
+    });
+  });
 
   async function signOutAdmin() {
     var sb = Jos.getClient();
