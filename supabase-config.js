@@ -1,7 +1,7 @@
 /* Public Supabase config for the static josphone.com site.
-   Replace the placeholders with the Project URL and anon public key.
+   Uses the project URL and publishable key. Safe for the frontend.
    Never put the service_role key in this file or anywhere in the frontend. */
 window.JOS_SUPABASE = {
-  url: 'YOUR_SUPABASE_URL',
-  anonKey: 'YOUR_SUPABASE_ANON_KEY'
+  url: 'https://lhqbpyfmpcgspwzuluzv.supabase.co',
+  anonKey: 'sb_publishable_R5LU-s359gM2ITX0Difvmw_eohlQfG2'
 };

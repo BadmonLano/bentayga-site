@@ -2,7 +2,7 @@
 
 This folder holds the production schema for JOS Phone accounts on the static GitHub Pages site at https://josphone.com.
 
-The frontend uses only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the `service_role` key in this repository or in any browser file.
+The frontend uses only the project URL and publishable key in `supabase-config.js`. Never put the `service_role` key in this repository or in any browser file.
 
 ## 1. Create a Supabase project
 
@@ -30,20 +30,18 @@ The script creates:
 - Row Level Security so regular users can read and update only their own profile, cannot change `role`, and can read only published updates
 - `public.is_admin()`, used by RLS so only `role = 'admin'` can list every customer and manage updates
 
-## 3. Plug in the public keys
+## 3. Public keys
 
-1. In Supabase, open Project Settings, then API.
-2. Copy the Project URL and the `anon` `public` key.
-3. Edit `supabase-config.js` in the site root:
+`supabase-config.js` already contains the live josphone project URL and publishable key. Those values are public by design. If the project is rotated later, replace only those two fields:
 
 ```js
 window.JOS_SUPABASE = {
-  url: 'https://YOUR_PROJECT.supabase.co',
-  anonKey: 'YOUR_SUPABASE_ANON_KEY'
+  url: 'https://lhqbpyfmpcgspwzuluzv.supabase.co',
+  anonKey: 'sb_publishable_...'
 };
 ```
 
-4. Commit and push. GitHub Pages will serve the new config. Until those placeholders are replaced, the account and admin pages show a setup notice and do not crash.
+Commit and push. GitHub Pages will serve the new config. If the URL or key is missing, the account and admin pages show a setup notice and do not crash.
 
 ## 4. Promote Lano to admin
 
@@ -62,7 +60,7 @@ After that, signing in at https://josphone.com/admin.html opens the Management P
 
 ## Security notes
 
-- The anon key is public by design. RLS is the real access control.
+- The publishable key is public by design. RLS is the real access control.
 - Regular users cannot escalate `role`. The update policy and `protect_profile_columns` trigger both block that.
 - Unpublished updates stay hidden from regular users.
 - CSV export runs in the admin browser from rows RLS already allowed that admin to read.

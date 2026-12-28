@@ -1,6 +1,6 @@
 -- JOS Phone accounts, profiles, and product updates.
 -- Idempotent: safe to run more than once in the Supabase SQL editor.
--- Frontend uses only the project URL and anon key. Never put the service_role key in this repo.
+-- Frontend uses only the project URL and publishable key. Never put the service_role key in this repo.
 
 create extension if not exists pgcrypto;
 
@@ -116,7 +116,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1
@@ -127,11 +127,13 @@ as $$
 $$;
 
 revoke all on function public.is_admin() from public;
+revoke all on function public.is_admin() from anon;
 grant execute on function public.is_admin() to authenticated;
 
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -139,11 +141,14 @@ begin
 end;
 $$;
 
+revoke all on function public.set_updated_at() from public;
+revoke all on function public.set_updated_at() from anon, authenticated;
+
 create or replace function public.protect_profile_columns()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   if new.id is distinct from old.id then
@@ -172,11 +177,14 @@ begin
 end;
 $$;
 
+revoke all on function public.protect_profile_columns() from public;
+revoke all on function public.protect_profile_columns() from anon, authenticated;
+
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
@@ -225,11 +233,14 @@ begin
 end;
 $$;
 
+revoke all on function public.handle_new_user() from public;
+revoke all on function public.handle_new_user() from anon, authenticated;
+
 create or replace function public.handle_user_email_updated()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   if new.email is distinct from old.email then
@@ -241,6 +252,9 @@ begin
   return new;
 end;
 $$;
+
+revoke all on function public.handle_user_email_updated() from public;
+revoke all on function public.handle_user_email_updated() from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Triggers
